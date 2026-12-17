@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { isGeminiConfigured, runGeminiInteraction } from './lib/geminiService.js';
+import { isGeminiConfigured, runGeminiInteraction } from './lib/geminiService.ts';
 import {
   fetchAdzunaIndiaJobs,
   fetchDirectIndiaTechAtsJobs,
@@ -12,13 +12,13 @@ import {
   fetchRemotiveJobs,
   fetchArbeitnowJobs,
   fetchHimalayasJobs,
-} from './lib/jobAggregator.js';
+} from './lib/jobAggregator.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
 app.use(express.json({ limit: '2mb' }));

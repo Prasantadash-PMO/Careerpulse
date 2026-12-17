@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractJobPostingFromHtml, parseInstahyreMarkdown, parseShineSearchHtml, parseNaukriSitemapXml } from './jobAggregator.js';
+import { extractJobPostingFromHtml, parseInstahyreMarkdown, parseShineSearchHtml, parseNaukriSitemapXml } from './jobAggregator.ts';
 
 test('extractJobPostingFromHtml parses JSON-LD JobPosting from LinkedIn-style HTML', () => {
   const html = `

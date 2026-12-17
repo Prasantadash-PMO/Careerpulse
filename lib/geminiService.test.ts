@@ -4,7 +4,7 @@ import {
   extractInteractionText,
   parseGeminiJsonOutput,
   resolveModelCandidates,
-} from './geminiService.js';
+} from './geminiService.ts';
 
 test('resolveModelCandidates defaults to gemini-3.5-flash-lite then gemini-4-hydrogen', () => {
   assert.deepEqual(resolveModelCandidates('auto'), [

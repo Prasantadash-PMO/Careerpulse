@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPulse India — Job Search, ATS Match, Tailor &amp; Interview Hub</title>
+  <meta name="description" content="Pan-India job search, 60/25/15 ATS resume matching, Smart AI keyword injection, and STAR interview prep." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-slate-900 min-h-screen flex flex-col selection:bg-[#275DF5] selection:text-white">
+
+  <!-- ==================== GLOBAL RUNTIME ERROR DIAGNOSTIC BANNER ==================== -->
+  <div id="global-error-banner" class="hidden bg-rose-600 text-white px-4 py-2 text-xs font-semibold flex items-center justify-between gap-3 z-50">
+    <span id="global-error-text" class="truncate">Runtime diagnostic message</span>
+    <button type="button" id="btn-dismiss-error" class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-900 text-[11px] font-bold shrink-0">Dismiss</button>
+  </div>
+
+  <!-- ==================== TOP WORKSPACE HEADER (RESPONSIVE 2-TIER) ==================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200">
+    <div class="max-w-[1380px] mx-auto px-3 sm:px-6">
+      <!-- Row 1: Brand + Primary CTA -->
+      <div class="flex items-center justify-between gap-4 h-13 py-2.5 border-b border-slate-100">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="#jobs" data-action="switch-tab" data-tab="jobs" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+            CareerPulse India
+          </a>
+          <span class="hidden md:inline-block text-xs text-slate-400">|</span>
+          <span class="hidden md:inline-block text-xs font-medium text-slate-500 truncate">Daily Pan-India Job Aggregator &amp; ATS Resume Studio</span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-action="open-add-job" class="px-3.5 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold whitespace-nowrap transition-colors">
+            + Add Job JD / URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Dedicated Full-Width 5-Option Workspace Bar (Fits cleanly on Mobile & Desktop) -->
+      <nav class="grid grid-cols-5 sm:flex sm:items-center sm:gap-7" aria-label="Main Navigation">
+        <button type="button" data-action="switch-tab" data-tab="jobs" class="nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-[#275DF5] text-[#275DF5] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <span class="sm:hidden">Jobs</span>
+          <span class="hidden sm:inline">Job Search</span>
+          <span id="nav-jobs-count" class="hidden md:inline text-[11px] font-semibold text-slate-400 tabular-nums"></span>
+        </button>
+
+        <button type="button" data-action="switch-tab" data-tab="resume" class="nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="sm:hidden">ATS</span>
+          <span class="hidden sm:inline">ATS &amp; Resume</span>
+          <span id="nav-resume-badge" class="hidden md:inline text-[11px] font-semibold text-emerald-700 tabular-nums">Ready</span>
+        </button>
+
+        <button type="button" data-action="switch-tab" data-tab="tailor" class="nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span class="sm:hidden">Tailor</span>
+          <span class="hidden sm:inline">Tailor &amp; Apply</span>
+        </button>
+
+        <button type="button" data-action="switch-tab" data-tab="tracker" class="nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span class="sm:hidden">Tracker</span>
+          <span class="hidden sm:inline">Tracker</span>
+          <span id="nav-tracker-count" class="hidden sm:inline text-[11px] font-bold text-[#275DF5] tabular-nums">0</span>
+        </button>
+
+        <button type="button" data-action="switch-tab" data-tab="mock" class="nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          <span class="sm:hidden">Mock</span>
+          <span class="hidden sm:inline">Mock Interview</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: NAUKRI / FOUNDIT STYLE JOB SEARCH & MATCH ==================== -->
+    <section id="tab-jobs" class="tab-panel space-y-5 animate-fade-in">
+
+      <!-- Naukri / foundit Hero Unified Search Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900" style="text-wrap: balance;">
+              Find your next role with live ATS job matching
+            </h1>
+            <p id="banner-profile-status" class="text-xs sm:text-sm text-slate-600 tabular-nums">
+              20 Curated Pan-India Benchmark Roles Loaded · Sample Ops/PM Resume Active
+            </p>
+          </div>
+
+          <!-- Workspace AI Controls & Sync -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="gemini-model-select" aria-label="Select Gemini Model" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#275DF5] cursor-pointer">
+              <option value="auto">Auto AI (3.5 Flash-Lite → 4 Hydrogen)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Fastest)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Deep Reasoning)</option>
+            </select>
+            <span id="active-model-badge" class="hidden text-xs font-semibold text-slate-600">Auto AI</span>
+
+            <button type="button" id="btn-test-gemini-header" data-action="test-live-gemini" class="px-3 py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold whitespace-nowrap transition-colors">
+              <span>Test Gemini</span>
+            </button>
+
+            <button type="button" id="btn-worker-status" data-action="open-worker-modal" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold whitespace-nowrap transition-colors">
+              <span id="worker-status-dot" class="hidden"></span>
+              <span id="worker-status-text">Checking AI Engine...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Search Bar (Naukri / foundit multi-segment strip) -->
+        <form id="naukri-search-form" onsubmit="return false;" class="flex flex-col md:flex-row items-stretch rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#275DF5] focus-within:border-[#275DF5]">
+          <div class="flex-1 flex items-center px-3.5 py-2.5 border-b md:border-b-0 md:border-r border-slate-200 min-w-0">
+            <svg class="w-4 h-4 text-slate-400 mr-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <label for="filter-search" class="sr-only">Enter skills, designations, or companies</label>
+            <input id="filter-search" type="text" placeholder="Enter skills / designations / companies (e.g. Program Manager, SQL, Razorpay)" class="w-full text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent" />
+          </div>
+
+          <div class="md:w-44 flex items-center px-3 py-2.5 border-b md:border-b-0 md:border-r border-slate-200">
+            <label for="filter-exp" class="sr-only">Experience</label>
+            <select id="filter-exp" class="w-full text-sm text-slate-700 font-medium bg-transparent focus:outline-none cursor-pointer">
+              <option value="ALL">Select experience</option>
+              <option value="0-3">0–3 Years</option>
+              <option value="3-7">3–7 Years</option>
+              <option value="7-12">7–12 Years</option>
+              <option value="12+">12+ Years</option>
+            </select>
+          </div>
+
+          <div class="md:w-44 flex items-center px-3 py-2.5 border-b md:border-b-0 md:border-r border-slate-200">
+            <label for="filter-location" class="sr-only">Location</label>
+            <select id="filter-location" class="w-full text-sm text-slate-700 font-medium bg-transparent focus:outline-none cursor-pointer">
+              <option value="All India">All India</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+
+          <div class="flex items-center p-1.5 gap-1.5 bg-slate-50 md:bg-white">
+            <button type="button" data-action="run-search" class="w-full md:w-auto px-6 py-2.5 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-sm font-bold whitespace-nowrap transition-colors">
+              Search Jobs
+            </button>
+            <button type="button" id="btn-fetch-live" data-action="fetch-live" class="px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors" title="Refresh live vacancies from India &amp; Global job boards">
+              <svg id="fetch-spinner-icon" class="w-3.5 h-3.5 text-[#275DF5]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Sync Live</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Searches + Daily Multi-Platform Live Sync Strip -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2 pt-1 text-xs">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600">
+            <span class="font-semibold text-slate-500 whitespace-nowrap">Popular:</span>
+            <button type="button" data-action="quick-query" data-query="Program Manager" class="hover:text-[#275DF5] font-medium underline-offset-2 hover:underline whitespace-nowrap">Program Manager</button>
+            <span aria-hidden="true" class="text-slate-300">·</span>
+            <button type="button" data-action="quick-query" data-query="Operations" class="hover:text-[#275DF5] font-medium underline-offset-2 hover:underline whitespace-nowrap">Operations</button>
+            <span aria-hidden="true" class="text-slate-300">·</span>
+            <button type="button" data-action="quick-query" data-query="SQL" class="hover:text-[#275DF5] font-medium underline-offset-2 hover:underline whitespace-nowrap">SQL &amp; Analytics</button>
+            <span aria-hidden="true" class="text-slate-300">·</span>
+            <button type="button" data-action="quick-location" data-location="Bengaluru" class="hover:text-[#275DF5] font-medium underline-offset-2 hover:underline whitespace-nowrap">Bengaluru</button>
+            <span aria-hidden="true" class="text-slate-300">·</span>
+            <button type="button" data-action="quick-location" data-location="Remote" class="hover:text-[#275DF5] font-medium underline-offset-2 hover:underline whitespace-nowrap">Remote</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-[11px] overflow-x-auto no-scrollbar shrink-0">
+            <span id="last-fetched-label" class="text-slate-500 mr-1 whitespace-nowrap">Daily sync active...</span>
+            <button type="button" data-action="fetch-source" data-source="naukri" id="pill-naukri" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">Naukri Live</button>
+            <button type="button" data-action="fetch-source" data-source="foundit" id="pill-foundit" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">foundit &amp; LinkedIn</button>
+            <button type="button" data-action="fetch-source" data-source="platforms" id="pill-platforms" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">Instahyre &amp; Shine</button>
+            <button type="button" data-action="fetch-source" data-source="ats" id="pill-ats" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">India Tech ATS</button>
+            <button type="button" data-action="fetch-source" data-source="adzuna" id="pill-adzuna" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">Adzuna India</button>
+            <button type="button" data-action="fetch-source" data-source="remotive" id="pill-remotive" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors">Global Remote</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Facets Toggle Bar -->
+      <div class="flex lg:hidden items-center justify-between gap-2">
+        <button type="button" id="btn-toggle-mobile-filters" data-action="toggle-mobile-filters" class="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#275DF5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          <span>All Filters</span>
+          <span id="mobile-filter-count" class="text-[#275DF5] tabular-nums"></span>
+        </button>
+        <span id="jobs-count-mobile" class="text-xs font-semibold text-slate-600 tabular-nums"></span>
+      </div>
+
+      <!-- 3-Column Naukri / foundit Portal Grid: Left Facets + Center Results + Right Match & Profile Rail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT: FACETED FILTERS SIDEBAR -->
+        <aside id="filters-sidebar" class="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-slate-200 p-4 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-extrabold text-slate-900">All Filters</h2>
+              <span id="active-filters-count" class="text-xs font-bold text-[#275DF5] tabular-nums"></span>
+            </div>
+            <button type="button" data-action="reset-all-filters" class="text-xs font-bold text-[#275DF5] hover:underline">
+              Clear all
+            </button>
+          </div>
+
+          <!-- Facet 1: Job Platform -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <div class="text-xs font-bold text-slate-800">Job Platform</div>
+            <div id="facet-platform-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Facet 2: ATS Match Tier -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <div class="text-xs font-bold text-slate-800">Resume Match Score</div>
+            <div id="facet-match-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Facet 3: Work Mode -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <div class="text-xs font-bold text-slate-800">Work Mode</div>
+            <div id="facet-workmode-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Facet 4: Annual Salary (CTC LPA) -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <div class="text-xs font-bold text-slate-800">Salary (Annual CTC)</div>
+            <div id="facet-salary-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Facet 5: Department -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <div class="text-xs font-bold text-slate-800">Department</div>
+            <div id="facet-dept-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- Facet 6: Job Freshness -->
+          <div class="space-y-2 pb-3 border-b border-slate-100">
+            <label for="filter-freshness" class="block text-xs font-bold text-slate-800">Freshness</label>
+            <select id="filter-freshness" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#275DF5]">
+              <option value="ALL">Anytime</option>
+              <option value="7D">Last 7 Days</option>
+              <option value="30D">Last 30 Days</option>
+            </select>
+          </div>
+
+          <!-- Facet 7: Source Feed -->
+          <div class="space-y-2">
+            <label for="filter-source" class="block text-xs font-bold text-slate-800">Feed Source</label>
+            <select id="filter-source" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#275DF5]">
+              <option value="ALL">All Sources</option>
+              <option value="FOUNDIT_MONSTER">foundit (Monster Live)</option>
+              <option value="PLATFORM_RADAR">LinkedIn / Naukri / Instahyre Radar</option>
+              <option value="DIRECT_INDIA_ATS">Direct India Tech ATS</option>
+              <option value="INDIA_LIVE">All Live India Feeds</option>
+              <option value="ADZUNA_INDIA">Adzuna India</option>
+              <option value="GLOBAL_REMOTE">Global Remote Live</option>
+              <option value="PAN_INDIA">Pan-India Platform Directory</option>
+              <option value="CUSTOM">Custom Added</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- CENTER: MATCH TABS + SORT HEADER + HORIZONTAL JOB CARDS -->
+        <div class="lg:col-span-6 space-y-3.5 min-w-0">
+
+          <!-- Foundit / Naukri Segmented View Bar -->
+          <div class="bg-white rounded-xl border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              <button type="button" data-action="set-job-view" data-view="all" class="job-view-btn px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-[#275DF5] text-white transition-colors">
+                All Jobs
+              </button>
+              <button type="button" data-action="set-job-view" data-view="recommended" class="job-view-btn px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                Recommended (65%+)
+              </button>
+              <button type="button" data-action="set-job-view" data-view="gaps" class="job-view-btn px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                Tailor Ready
+              </button>
+              <button type="button" data-action="set-job-view" data-view="saved" class="job-view-btn px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                Saved
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Count + Active Filter Summary + Sort Select -->
+          <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div id="jobs-count-label" class="text-xs sm:text-sm font-bold text-slate-900 tabular-nums">Showing 20 vacancies</div>
+              <div id="active-filter-summary" class="text-[11px] text-slate-500 truncate mt-0.5">Sorted by highest ATS resume match</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label for="filter-sort" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Sort by:</label>
+              <select id="filter-sort" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#275DF5]">
+                <option value="MATCH">ATS Match % (High to Low)</option>
+                <option value="NEWEST">Freshness (Newest)</option>
+                <option value="SALARY_DESC">Salary (High to Low)</option>
+                <option value="EXP_FIT">Best Experience Fit</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Horizontal Naukri / foundit Job Cards Feed -->
+          <div id="jobs-grid" class="space-y-3"></div>
+          <div id="jobs-pagination" class="pt-1"></div>
+        </div>
+
+        <!-- RIGHT: CANDIDATE MATCH STRENGTH & EXTERNAL PORTALS RAIL -->
+        <aside class="lg:col-span-3 space-y-4">
+          <!-- Candidate Profile Strength Card -->
+          <div id="right-profile-match-card" class="bg-white rounded-xl border border-slate-200 p-4 space-y-3.5"></div>
+
+          <!-- Top Missing High-Demand Skills -->
+          <div id="right-skill-gaps-card" class="bg-white rounded-xl border border-slate-200 p-4 space-y-3"></div>
+
+          <!-- Direct Search on Naukri / foundit / LinkedIn / Instahyre -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-slate-900">Search Live on External Portals</div>
+            <p class="text-[11px] text-slate-500">Opens your current role &amp; city search directly on India’s top job boards.</p>
+            <div id="direct-portals-links" class="flex flex-col gap-1.5 text-xs">
+              <a href="https://www.naukri.com/jobs-in-india" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+                <span>Naukri.com</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.foundit.in/srp/results?query=India" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+                <span>foundit (Monster India)</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.linkedin.com/jobs/search/?location=India" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+                <span>LinkedIn India</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.instahyre.com/search-jobs/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+                <span>Instahyre</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://in.indeed.com/jobs?l=India" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+                <span>Indeed India</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ATS & MASTER RESUME ==================== -->
+    <section id="tab-resume" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Upload & Editor -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Master Resume &amp; ATS Engine (.PDF, .DOCX, .TXT)</h2>
+              <p class="text-xs text-slate-500">Parsed 100% locally in your browser. Extracts skills &amp; experience and scores all LinkedIn, Naukri, foundit, and Instahyre roles.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="load-sample-resume" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors">
+                Reset Sample Resume
+              </button>
+              <label for="resume-file-input" class="cursor-pointer px-4 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Upload PDF / DOCX / TXT</span>
+                <input id="resume-file-input" type="file" accept=".pdf,.docx,.txt,.md" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div id="resume-dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#275DF5] rounded-xl p-4 text-center bg-slate-50/70 transition-colors cursor-pointer">
+            <p class="text-xs font-semibold text-slate-700">Click or drop your <span class="text-[#275DF5] font-bold">.PDF</span>, <span class="text-[#275DF5] font-bold">.DOCX</span>, or <span class="text-[#275DF5] font-bold">.TXT</span> resume here</p>
+            <p id="resume-file-status" class="text-[11px] text-slate-500 mt-1">100% local browser parsing • Instant 60/25/15 ATS re-scoring</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="resume-textarea" class="text-xs font-bold text-slate-700">Editable Master Resume Text</label>
+              <span id="resume-word-count" class="text-[11px] font-semibold text-slate-500 tabular-nums">0 words</span>
+            </div>
+            <textarea id="resume-textarea" rows="15" placeholder="Upload a PDF/DOCX/TXT file above or paste your complete Master Resume here..." class="w-full p-4 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="clear-resume" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-xs font-semibold transition-colors">
+                Clear Resume
+              </button>
+              <button type="button" id="btn-polish-resume" data-action="polish-resume-ai" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                <span>Smart AI Polish &amp; Metric Injection</span>
+              </button>
+              <button type="button" id="btn-revert-polish" data-action="revert-polish-resume" class="hidden px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors">
+                Undo Polish
+              </button>
+            </div>
+            <button type="button" data-action="save-rank-resume" class="px-5 py-2.5 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors">
+              Save &amp; Recalculate All ATS Scores →
+            </button>
+          </div>
+          <div id="resume-polish-feedback" class="hidden p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs space-y-1.5"></div>
+        </div>
+
+        <!-- Right: Extracted Skills & Experience Summary -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">Extracted Skills &amp; Experience</h3>
+            <div id="resume-profile-card" class="text-xs text-slate-600 space-y-2.5"></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Top 5 ATS Matched Roles</h3>
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-[#275DF5] text-[10px] font-bold tabular-nums">60 / 25 / 15</span>
+            </div>
+            <div id="top-personalized-matches" class="space-y-2 text-xs text-slate-500"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TAILOR & APPLY STUDIO ==================== -->
+    <section id="tab-tailor" class="tab-panel hidden space-y-5 animate-fade-in">
+      <!-- Action Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="flex-1 min-w-0">
+          <label for="tailor-job-select" class="block text-xs font-bold text-slate-700 mb-1.5">Target Role for Tailoring</label>
+          <select id="tailor-job-select" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <a id="tailor-official-link" href="https://www.linkedin.com/jobs/search/?location=India" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+            <span>Apply on Site ↗</span>
+          </a>
+          <button type="button" id="btn-generate-tailored" data-action="generate-tailored" class="px-4 py-2.5 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            <span id="btn-tailor-label">Tailor &amp; Smart-Inject with AI</span>
+          </button>
+          <button type="button" data-action="mark-applied-docs" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors whitespace-nowrap">
+            Mark Applied &amp; Track ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Smart AI Keyword & Achievement Injection Panel -->
+      <div id="smart-inject-panel" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-[#275DF5] text-[10px] font-bold uppercase tracking-wider">Smart AI Injection</span>
+              <h3 class="text-sm font-extrabold text-slate-900">ATS Keyword &amp; Bullet Alignment</h3>
+            </div>
+            <p class="text-xs text-slate-500">Select missing JD keywords below to weave naturally into your resume competencies and impact bullets without fabricating employers or dates.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 min-w-0 tabular-nums">
+            <div class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">
+              Base ATS: <span id="inject-before-score" class="text-slate-900">--%</span>
+            </div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">
+              Tailored ATS: <span id="inject-after-score">--%</span>
+              <span id="inject-lift-badge" class="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] hidden">+0%</span>
+            </div>
+            <button type="button" id="btn-smart-inject" data-action="smart-inject-keywords" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Smart-Inject Keywords</span>
+            </button>
+          </div>
+        </div>
+        <div id="smart-inject-chips" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+        <div id="smart-inject-log" class="hidden p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-950 space-y-1"></div>
+      </div>
+
+      <!-- Side-by-Side Two-Column Editors -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left: Tailored ATS Resume -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#275DF5] uppercase tracking-wider">Single-Column ATS Format</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Tailored ATS Resume</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-action="copy-doc-box" data-target="tailored-resume-box" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Copy</button>
+              <button type="button" data-action="download-doc-file" data-doc-type="resume" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#275DF5] text-xs font-bold">Download .doc</button>
+              <button type="button" data-action="print-doc-pdf" data-doc-type="resume" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Print / PDF</button>
+            </div>
+          </div>
+          <textarea id="tailored-resume-box" rows="19" class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></textarea>
+        </div>
+
+        <!-- Right: Tailored Company Cover Letter -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Company-Specific Letter</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Cover Letter</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-action="copy-doc-box" data-target="tailored-cover-box" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">Copy</button>
+              <button type="button" data-action="download-doc-file" data-doc-type="cover" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#275DF5] text-xs font-bold">Download .doc</button>
+              <button type="button" data-action="send-cover-mailto" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Email Draft ↗</button>
+            </div>
+          </div>
+          <textarea id="tailored-cover-box" rows="19" class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: APPLICATION TRACKER ==================== -->
+    <section id="tab-tracker" class="tab-panel hidden space-y-5 animate-fade-in">
+      <!-- 5 KPI Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 tabular-nums">
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500">Total Tracked</div>
+          <div id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500">Applied</div>
+          <div id="kpi-applied" class="text-2xl font-extrabold text-[#275DF5] mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500">Interviewing</div>
+          <div id="kpi-interviewing" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold text-slate-500">Offers</div>
+          <div id="kpi-offers" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 col-span-2 sm:col-span-1">
+          <div class="text-xs font-bold text-slate-500">Avg ATS Match</div>
+          <div id="kpi-avg-match" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Tracker Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs text-slate-600 font-medium">Update application stages (<span class="font-bold">Saved</span>, <span class="font-bold">Applied</span>, <span class="font-bold">Interviewing</span>, <span class="font-bold">Offer</span>, <span class="font-bold">Rejected</span>), log recruiter notes, and inspect attached tailored resumes.</p>
+        <button type="button" data-action="open-add-tracked" class="px-4 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>+ Add Tracked Job</span>
+        </button>
+      </div>
+
+      <!-- Tracked Applications List -->
+      <div id="tracker-list-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: AI MOCK INTERVIEW COACH ==================== -->
+    <section id="tab-mock" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Target Role & Question Generator -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3.5">
+            <h2 class="text-base font-extrabold text-slate-900">STAR Interview Coach</h2>
+            <div>
+              <label for="mock-job-select" class="block text-xs font-bold text-slate-700 mb-1">Target Role</label>
+              <select id="mock-job-select" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></select>
+            </div>
+            <div>
+              <label for="mock-round-select" class="block text-xs font-bold text-slate-700 mb-1">Interview Focus</label>
+              <select id="mock-round-select" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#275DF5]">
+                <option value="Hiring Manager & Leadership">Hiring Manager &amp; Leadership</option>
+                <option value="Behavioral (STAR Method)">Behavioral (STAR Method)</option>
+                <option value="Execution & Case Study">Execution &amp; Case Study</option>
+                <option value="Stakeholder & Cross-Functional">Stakeholder &amp; Cross-Functional</option>
+              </select>
+            </div>
+            <button type="button" id="btn-gen-mock-5" data-action="generate-mock-questions" class="w-full py-2.5 px-4 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <span>Generate 5 Tailored Questions</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-slate-900">Generated Question Bank (5)</h3>
+            <div id="mock-question-list" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive STAR Answer & Scorecard -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span id="mock-q-counter" class="text-[11px] font-bold text-[#275DF5] uppercase tracking-wider tabular-nums">Question 1 of 5</span>
+              <h3 id="mock-room-title" class="text-base font-extrabold text-slate-900 mt-0.5">Swiggy — Senior Operations Manager</h3>
+            </div>
+            <span class="text-[11px] text-slate-500 font-semibold">STAR Framework: Situation · Task · Action · Result</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Interviewer Prompt</div>
+            <p id="mock-question-text" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-2">
+            <label for="mock-answer-input" class="block text-xs font-bold text-slate-700">Your STAR Response</label>
+            <textarea id="mock-answer-input" rows="5" placeholder="Write your Situation, Task, Action, and quantified Result (%, ₹, SLA/TAT, team scale)..." class="w-full p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></textarea>
+          </div>
+
+          <div id="mock-feedback-box" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" data-action="next-mock-question" class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors">
+              Next Question →
+            </button>
+            <button type="button" id="btn-eval-mock" data-action="evaluate-mock-answer" class="px-5 py-2.5 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors">
+              Evaluate STAR Answer with AI
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: AI BACKEND SETTINGS ==================== -->
+  <div id="modal-worker" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Built-in Gemini AI &amp; Job Feed Backend</h3>
+          <p class="text-xs text-slate-500">Test server health, verify live Gemini AI, or optionally point to an external proxy URL.</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-worker" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div id="cw-status-banner" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 space-y-1.5">
+          <div class="font-bold">AI Backend Diagnostics</div>
+          <p id="cw-diagnostics-text">Checking server health endpoint...</p>
+        </div>
+
+        <div id="gemini-test-result-box" class="hidden p-3.5 rounded-xl border text-xs space-y-1"></div>
+
+        <div>
+          <label for="cw-url-input" class="block font-bold text-slate-700 mb-1">Backend Base URL (leave blank for built-in server)</label>
+          <input id="cw-url-input" type="text" placeholder="Same-origin built-in server (/api/*)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" data-action="reset-worker-default" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold transition">
+            Use Built-in Server
+          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-test-gemini-modal" data-action="test-live-gemini" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition">
+              Test Live Gemini AI
+            </button>
+            <button type="button" id="btn-test-worker" data-action="test-reconnect-worker" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition">
+              Save &amp; Test Backend
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: REVIEW MATCH ==================== -->
+  <div id="modal-match" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2 sticky top-0 bg-white">
+        <div class="min-w-0">
+          <h3 id="mm-title" class="text-base font-bold text-slate-900 truncate">ATS Resume Match Breakdown</h3>
+          <p id="mm-sub" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-match" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div id="mm-body" class="p-5 space-y-4 text-xs"></div>
+      <div id="mm-footer" class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: + ADD JOB JD / URL ==================== -->
+  <div id="modal-add-job" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">+ Import Job from Platform URL or Paste JD</h3>
+          <p class="text-xs text-slate-500">Fetch metadata from a public LinkedIn, Naukri, foundit, or Instahyre link, or paste JD text for instant 60/25/15 ATS scoring.</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-add-job" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div>
+          <label for="aj-url" class="block font-bold text-slate-700 mb-1">Job Posting URL (LinkedIn / Naukri / foundit / Instahyre / Company)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="aj-url" type="url" placeholder="https://www.linkedin.com/jobs/view/... or naukri.com / foundit.in / instahyre.com" class="flex-1 px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#275DF5]" />
+            <button type="button" id="btn-import-job-url" data-action="import-job-url" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold whitespace-nowrap transition-colors">
+              Auto-Fetch URL
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="aj-raw-jd" class="font-bold text-slate-700">Full Job Description</label>
+            <button type="button" id="btn-smart-parse-jd" data-action="smart-parse-jd" class="px-3 py-1 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white font-bold transition-colors">
+              Smart Auto-Parse JD
+            </button>
+          </div>
+          <textarea id="aj-raw-jd" rows="4" placeholder="Paste job posting text here and click Smart Auto-Parse JD..." class="w-full p-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#275DF5]"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="aj-title" class="block font-bold text-slate-700 mb-1">Role Title *</label>
+            <input id="aj-title" type="text" placeholder="e.g., Senior Operations Manager" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label for="aj-company" class="block font-bold text-slate-700 mb-1">Company *</label>
+            <input id="aj-company" type="text" placeholder="e.g., Swiggy" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label for="aj-location" class="block font-bold text-slate-700 mb-1">Location</label>
+            <input id="aj-location" type="text" value="Bengaluru" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label for="aj-ctc" class="block font-bold text-slate-700 mb-1">Compensation / CTC</label>
+            <input id="aj-ctc" type="text" placeholder="e.g., ₹24 - 32 LPA" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label for="aj-platform" class="block font-bold text-slate-700 mb-1">Source Platform</label>
+            <select id="aj-platform" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white font-semibold">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Naukri">Naukri</option>
+              <option value="foundit (Monster)">foundit (Monster)</option>
+              <option value="Instahyre">Instahyre</option>
+              <option value="Custom Added">Company Site / Custom</option>
+            </select>
+          </div>
+          <div>
+            <label for="aj-skills" class="block font-bold text-slate-700 mb-1">Required Skills (comma-separated)</label>
+            <input id="aj-skills" type="text" placeholder="e.g., Operations, SQL, Excel, Stakeholder Management" class="w-full px-3 py-2 rounded-lg border border-slate-200" />
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
+        <button type="button" data-action="close-modal" data-modal="modal-add-job" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 text-xs font-semibold">Cancel</button>
+        <button type="button" data-action="save-custom-job" class="px-5 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold">Save &amp; Score Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: + ADD TRACKED JOB ==================== -->
+  <div id="modal-add-tracked" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">+ Add Tracked Job</h3>
+          <p class="text-xs text-slate-500">Log a referral or external application directly into your tracker.</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-add-tracked" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div>
+          <label for="at-title" class="block font-bold text-slate-700 mb-1">Role Title *</label>
+          <input id="at-title" type="text" placeholder="e.g., Program Manager — Strategy" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        </div>
+        <div>
+          <label for="at-company" class="block font-bold text-slate-700 mb-1">Company *</label>
+          <input id="at-company" type="text" placeholder="e.g., Flipkart" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="at-location" class="block font-bold text-slate-700 mb-1">Location</label>
+            <input id="at-location" type="text" value="Bengaluru" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          </div>
+          <div>
+            <label for="at-stage" class="block font-bold text-slate-700 mb-1">Initial Stage</label>
+            <select id="at-stage" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+              <option value="Saved">Saved</option>
+              <option value="Applied" selected>Applied</option>
+              <option value="Interviewing">Interviewing</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="at-ctc" class="block font-bold text-slate-700 mb-1">Compensation / Offer (₹ LPA)</label>
+          <input id="at-ctc" type="text" placeholder="e.g., ₹28 LPA" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
+        <button type="button" data-action="close-modal" data-modal="modal-add-tracked" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">Cancel</button>
+        <button type="button" data-action="save-new-tracked" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Add to Tracker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: VIEW ATTACHED TAILORED DOCS ==================== -->
+  <div id="modal-view-docs" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white">
+        <div class="min-w-0">
+          <h3 id="vd-title" class="text-base font-bold text-slate-900 truncate">Attached Tailored Documents</h3>
+          <p id="vd-sub" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-view-docs" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div id="vd-body" class="p-5 space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: OFFICIAL JOB PORTAL REDIRECT LAUNCHER ==================== -->
+  <div id="modal-portal-redirect" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="pr-title" class="text-base font-bold text-slate-900 truncate">Official Job Posting Link</h3>
+          <p id="pr-sub" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="modal-portal-redirect" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-slate-600">If your browser or embedded preview frame prevented automatic tab redirection, use the direct link or copy the URL below:</p>
+        <div class="flex items-center gap-2">
+          <input id="pr-url-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800" />
+          <button type="button" data-action="copy-portal-url" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shrink-0">Copy URL</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a id="pr-direct-anchor" href="#" target="_blank" rel="noopener noreferrer" data-action="modal-open-official" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+            Open Official Page Now ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SCRIPT (ES MODULE) ==================== -->
+  <script type="module">
+    import {
+      SKILL_SYNONYMS,
+      ensurePlainText,
+      extractSkillsFromText,
+      analyzeResumeText,
+      computeAtsMatch as computeAtsMatchPure,
+      enrichJobMetadata,
+      filterAndSortJobs,
+      smartInjectKeywordsLocally,
+      buildLocalTailoredDocs as buildLocalTailoredDocsPure
+    } from '/lib/atsEngine.mjs';
+
+    (function () {
+      'use strict';
+
+      // ==================== 1. SAFE HELPERS ====================
+      const $ = (id) => document.getElementById(id);
+      const setText = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+      const setHtml = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
+
+      const memoryMap = new Map();
+      const safeStorage = {
+        getItem(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (_) {
+            return memoryMap.has(key) ? memoryMap.get(key) : null;
+          }
+        },
+        setItem(key, val) {
+          const strVal = String(val);
+          memoryMap.set(key, strVal);
+          try {
+            window.localStorage.setItem(key, strVal);
+          } catch (_) {}
+        }
+      };
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripHtmlToPlainText(html) {
+        if (!html) return '';
+        try {
+          const doc = new DOMParser().parseFromString(String(html), 'text/html');
+          return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+        } catch (_) {
+          return String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+      }
+
+      function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+      }
+
+      // Global Runtime Diagnostic Handler
+      window.addEventListener('error', function (event) {
+        const banner = $('global-error-banner');
+        const text = $('global-error-text');
+        if (banner && text) {
+          text.textContent = 'Diagnostic Notice: ' + (event.message || 'Unexpected runtime error');
+          banner.classList.remove('hidden');
+        }
+      });
+
+      // ==================== 2. APP CONSTANTS & 20 CURATED PAN-INDIA JOBS ====================
+      const DEFAULT_WORKER_URL = '';
+      const STORAGE_KEY = 'careerpulse_india_v8_smart_ai';
+      const WORKER_URL_KEY = 'cp_backend_url';
+      const TRACKER_STAGES = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Rejected'];
+
+      const AUTO_FREE_MODELS = [
+        'gemini-3.5-flash-lite',
+        'gemini-4-hydrogen'
+      ];
+
+      const MODEL_LABELS = {
+        'auto': 'Auto AI',
+        'gemini-4-hydrogen': '4 Hydrogen',
+        'gemini-3.5-flash-lite': '3.5 Flash-Lite'
+      };
+
+      const SAMPLE_RESUME = `AARAV SHARMA
+Bengaluru, Karnataka, India | +91-98450-11223 | aarav.sharma@email.com | linkedin.com/in/aaravsharma-ops
+
+EXECUTIVE SUMMARY
+Results-driven Senior Operations & Program Manager with 8+ years of experience scaling Pan-India marketplace operations, PMO governance, supply chain fulfillment, and cross-functional strategy. Proven track record of improving SLA compliance from 86% to 97.4%, optimizing P&L unit economics, and delivering ₹3.8 Cr in annual cost savings using SQL, Excel, Power BI, and Lean Six Sigma.
+
+CORE COMPETENCIES
+Operations | Project Management | Program Management | Supply Chain | Logistics | Lean Six Sigma | Agile | Scrum | Stakeholder Management | P&L | Budgeting | SQL | Excel | Power BI | Tableau | Jira | Strategy | Vendor Management | Procurement | KPI | OKR | Data Analysis
+
+PROFESSIONAL EXPERIENCE
+Senior Manager — Business Operations & PMO | UrbanKart India (Bengaluru) | 2021 – Present
+• Led Pan-India city operations across 14 metro hubs managing a cross-functional team of 45 specialists and 18 third-party logistics partners.
+• Improved end-to-end order fulfillment SLA from 86.0% to 97.4% and reduced turnaround time (TAT) by 24% using Lean Six Sigma and SQL root cause analysis.
+• Owned regional P&L budgeting (₹48 Cr annual OPEX), driving ₹3.8 Cr in annual cost savings through vendor management and route optimization.
+• Built automated Power BI and Excel KPI/OKR executive dashboards tracked weekly by VP Operations and CXO stakeholders.
+
+Program Manager — Supply Chain & Strategy | SwiftCart Logistics (Mumbai) | 2018 – 2021
+• Executed 12+ strategic warehouse expansion and procurement automation projects on time and 9% under budget using Agile, Scrum, and Jira.
+• Negotiated SLA-backed contracts with 25+ regional vendors, improving on-time dispatch accuracy by 19%.
+
+Operations Analyst | Apex Consulting Services (Delhi NCR) | 2016 – 2018
+• Conducted SQL and Excel data analysis across customer success and supply chain funnels to uncover bottleneck root causes.
+
+EDUCATION & CERTIFICATIONS
+• MBA in Operations & Supply Chain Management — NMIMS Mumbai
+• B.Tech in Industrial Engineering — VIT Vellore
+• Certified Lean Six Sigma Green Belt & PMP®`;
+
+      const isoDaysAgo = (d) => new Date(Date.now() - d * 86400000).toISOString().split('T')[0];
+
+      const CURATED_INDIA_JOBS = [
+        {
+          id: 'cur-in-1',
+          platform: 'Naukri',
+          title: 'Senior Manager — Business Operations & Strategy',
+          company: 'Swiggy',
+          location: 'Bengaluru',
+          ctc: '₹26 - 35 LPA',
+          posted: isoDaysAgo(0),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/swiggy-operations-manager-jobs-in-bengaluru',
+          skills: ['Operations', 'Strategy', 'P&L', 'SQL', 'Stakeholder Management', 'KPI'],
+          description: 'Lead city operations and marketplace unit economics across South India hubs. Own P&L levers, SLA adherence, SQL root cause analysis, and cross-functional OKR execution.'
+        },
+        {
+          id: 'cur-in-2',
+          platform: 'LinkedIn',
+          title: 'Lead Technical Program Manager (PMO)',
+          company: 'Razorpay',
+          location: 'Bengaluru',
+          ctc: '₹32 - 44 LPA',
+          posted: isoDaysAgo(0),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'LinkedIn Directory',
+          url: 'https://www.linkedin.com/jobs/search/?keywords=Razorpay%20Technical%20Program%20Manager&location=Bengaluru%2C%20India',
+          skills: ['Program Management', 'Project Management', 'Agile', 'Scrum', 'Jira', 'Stakeholder Management'],
+          description: 'Drive multi-quarter payment infrastructure programs across engineering, product management, and risk teams using Agile, Jira, and executive OKR governance.'
+        },
+        {
+          id: 'cur-in-3',
+          platform: 'Instahyre',
+          title: 'Associate Director — Supply Chain & Fulfillment Ops',
+          company: 'Zepto',
+          location: 'Mumbai',
+          ctc: '₹30 - 40 LPA',
+          posted: isoDaysAgo(1),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Instahyre Directory',
+          url: 'https://www.instahyre.com/search-jobs/?designation=Supply%20Chain%20Zepto',
+          skills: ['Supply Chain', 'Logistics', 'Operations', 'Lean Six Sigma', 'Vendor Management', 'Budgeting'],
+          description: 'Scale dark-store supply chain, inventory replenishment, and 3PL logistics across Mumbai MMR. Optimize cost per delivery and vendor SLA compliance.'
+        },
+        {
+          id: 'cur-in-4',
+          platform: 'foundit (Monster)',
+          title: 'Program Manager — Marketplace Operations',
+          company: 'Flipkart',
+          location: 'Bengaluru',
+          ctc: '₹24 - 32 LPA',
+          posted: isoDaysAgo(1),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'foundit Directory',
+          url: 'https://www.foundit.in/srp/results?query=Flipkart%20Program%20Manager%20Operations&locations=Bengaluru',
+          skills: ['Program Management', 'Operations', 'Excel', 'SQL', 'Data Analysis', 'KPI'],
+          description: 'Manage seller onboarding programs, Big Billion Days readiness, and SLA governance using SQL, advanced Excel, and Power BI dashboards.'
+        },
+        {
+          id: 'cur-in-5',
+          platform: 'LinkedIn',
+          title: 'Senior Product Manager — FinTech Payments',
+          company: 'PhonePe',
+          location: 'Bengaluru',
+          ctc: '₹35 - 48 LPA',
+          posted: isoDaysAgo(1),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'LinkedIn Directory',
+          url: 'https://www.linkedin.com/jobs/search/?keywords=PhonePe%20Product%20Manager&location=Bengaluru%2C%20India',
+          skills: ['Product Management', 'Strategy', 'SQL', 'Data Analysis', 'Agile', 'Stakeholder Management'],
+          description: 'Own merchant payment product roadmap, conversion funnels, and GTM execution across Tier-1 and Tier-2 Indian cities.'
+        },
+        {
+          id: 'cur-in-6',
+          platform: 'Instahyre',
+          title: 'Strategy & Founder’s Office Manager',
+          company: 'CRED',
+          location: 'Bengaluru',
+          ctc: '₹28 - 38 LPA',
+          posted: isoDaysAgo(1),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Instahyre Directory',
+          url: 'https://www.instahyre.com/search-jobs/?designation=Strategy%20CRED',
+          skills: ['Strategy', 'P&L', 'Operations', 'Data Analysis', 'SQL', 'OKR'],
+          description: 'Partner with leadership on zero-to-one business launches, P&L modeling, and high-priority strategic initiatives.'
+        },
+        {
+          id: 'cur-in-7',
+          platform: 'Naukri',
+          title: 'Manager — Enterprise Procurement & Vendor Ops',
+          company: 'Zomato',
+          location: 'Delhi NCR',
+          ctc: '₹20 - 28 LPA',
+          posted: isoDaysAgo(2),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/zomato-procurement-operations-jobs-in-delhi-ncr',
+          skills: ['Procurement', 'Vendor Management', 'Budgeting', 'Excel', 'Operations', 'Stakeholder Management'],
+          description: 'Lead strategic sourcing, RFP negotiations, and vendor SLA scorecards across Gurugram and Delhi NCR operations.'
+        },
+        {
+          id: 'cur-in-8',
+          platform: 'Instahyre',
+          title: 'Senior Business Analyst — Operations Intelligence',
+          company: 'Meesho',
+          location: 'Bengaluru',
+          ctc: '₹18 - 25 LPA',
+          posted: isoDaysAgo(2),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Instahyre Directory',
+          url: 'https://www.instahyre.com/search-jobs/?designation=Business%20Analyst%20Meesho',
+          skills: ['Data Analysis', 'SQL', 'Python', 'Power BI', 'Tableau', 'KPI'],
+          description: 'Build automated SQL and Python pipelines and Power BI dashboards to track logistics TAT, RTO reduction, and customer success KPIs.'
+        },
+        {
+          id: 'cur-in-9',
+          platform: 'foundit (Monster)',
+          title: 'Delivery & PMO Lead — Cloud Transformation',
+          company: 'Infosys',
+          location: 'Hyderabad',
+          ctc: '₹22 - 30 LPA',
+          posted: isoDaysAgo(2),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'foundit Directory',
+          url: 'https://www.foundit.in/srp/results?query=Infosys%20PMO%20Lead&locations=Hyderabad',
+          skills: ['Project Management', 'Program Management', 'Cloud', 'AWS', 'Agile', 'Scrum'],
+          description: 'Govern multi-cloud enterprise delivery programs across Hyderabad and Pune delivery centers with Agile PMO frameworks.'
+        },
+        {
+          id: 'cur-in-10',
+          platform: 'LinkedIn',
+          title: 'Operations Excellence & Lean Six Sigma Lead',
+          company: 'Amazon India',
+          location: 'Hyderabad',
+          ctc: '₹26 - 36 LPA',
+          posted: isoDaysAgo(2),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'LinkedIn Directory',
+          url: 'https://www.linkedin.com/jobs/search/?keywords=Amazon%20Operations%20Excellence&location=Hyderabad%2C%20India',
+          skills: ['Lean Six Sigma', 'Operations', 'Supply Chain', 'Logistics', 'SQL', 'KPI'],
+          description: 'Drive DMAIC process improvement projects across Indian fulfillment centers to reduce defect rates and boost throughput.'
+        },
+        {
+          id: 'cur-in-11',
+          platform: 'Naukri',
+          title: 'Senior Manager — Customer Success & Onboarding',
+          company: 'Freshworks',
+          location: 'Chennai',
+          ctc: '₹22 - 30 LPA',
+          posted: isoDaysAgo(3),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/freshworks-customer-success-jobs-in-chennai',
+          skills: ['Customer Success', 'CRM', 'Salesforce', 'Stakeholder Management', 'KPI', 'Operations'],
+          description: 'Lead enterprise customer onboarding, retention playbooks, and Salesforce health scorecards for global SaaS accounts.'
+        },
+        {
+          id: 'cur-in-12',
+          platform: 'Naukri',
+          title: 'Regional Logistics & Fleet Operations Manager',
+          company: 'Delhivery',
+          location: 'Delhi NCR',
+          ctc: '₹19 - 26 LPA',
+          posted: isoDaysAgo(3),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/delhivery-logistics-operations-jobs-in-delhi-ncr',
+          skills: ['Logistics', 'Supply Chain', 'Operations', 'Vendor Management', 'Excel', 'P&L'],
+          description: 'Manage North India line-haul and hub operations in Gurugram, improving hub turnaround SLA and fleet utilization.'
+        },
+        {
+          id: 'cur-in-13',
+          platform: 'Instahyre',
+          title: 'Program Manager — WealthTech Operations',
+          company: 'Groww',
+          location: 'Bengaluru',
+          ctc: '₹24 - 33 LPA',
+          posted: isoDaysAgo(3),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Instahyre Directory',
+          url: 'https://www.instahyre.com/search-jobs/?designation=Program%20Manager%20Groww',
+          skills: ['Program Management', 'Operations', 'SQL', 'Jira', 'Stakeholder Management', 'OKR'],
+          description: 'Streamline investor KYC, onboarding SLAs, and cross-functional compliance programs in Bengaluru.'
+        },
+        {
+          id: 'cur-in-14',
+          platform: 'foundit (Monster)',
+          title: 'Senior Manager — Financial Planning & Operations (FP&A)',
+          company: 'Tata Digital',
+          location: 'Mumbai',
+          ctc: '₹25 - 34 LPA',
+          posted: isoDaysAgo(3),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'foundit Directory',
+          url: 'https://www.foundit.in/srp/results?query=Tata%20Digital%20Operations&locations=Mumbai',
+          skills: ['Budgeting', 'P&L', 'Excel', 'Power BI', 'Strategy', 'Data Analysis'],
+          description: 'Own annual operating budgets, unit economics modeling, and monthly business reviews for consumer super-app verticals.'
+        },
+        {
+          id: 'cur-in-15',
+          platform: 'LinkedIn',
+          title: 'Engineering Program Manager — SaaS Platform',
+          company: 'BrowserStack',
+          location: 'Mumbai',
+          ctc: '₹28 - 38 LPA',
+          posted: isoDaysAgo(4),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'LinkedIn Directory',
+          url: 'https://www.linkedin.com/jobs/search/?keywords=BrowserStack%20Program%20Manager&location=Mumbai%2C%20India',
+          skills: ['Program Management', 'Agile', 'Scrum', 'Jira', 'Cloud', 'DevOps'],
+          description: 'Coordinate cloud device-farm releases, sprint ceremonies, and cross-team dependencies across Mumbai and remote squads.'
+        },
+        {
+          id: 'cur-in-16',
+          platform: 'foundit (Monster)',
+          title: 'Manager — Revenue & Sales Operations (Salesforce)',
+          company: 'Chargebee',
+          location: 'Chennai',
+          ctc: '₹20 - 27 LPA',
+          posted: isoDaysAgo(4),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'foundit Directory',
+          url: 'https://www.foundit.in/srp/results?query=Chargebee%20Revenue%20Operations&locations=Chennai',
+          skills: ['Salesforce', 'CRM', 'Operations', 'Excel', 'Tableau', 'Data Analysis'],
+          description: 'Optimize GTM funnel velocity, Salesforce automation, and revenue forecasting dashboards.'
+        },
+        {
+          id: 'cur-in-17',
+          platform: 'Naukri',
+          title: 'Project Manager — Digital Banking Transformation',
+          company: 'HDFC Bank (Digital)',
+          location: 'Mumbai',
+          ctc: '₹21 - 29 LPA',
+          posted: isoDaysAgo(4),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/hdfc-bank-project-manager-jobs-in-mumbai',
+          skills: ['Project Management', 'Stakeholder Management', 'Agile', 'Vendor Management', 'Budgeting', 'KPI'],
+          description: 'Deliver mobile banking and API partnership milestones while managing vendor SLAs and regulatory governance.'
+        },
+        {
+          id: 'cur-in-18',
+          platform: 'LinkedIn',
+          title: 'Senior Operations Manager — EV Fleet & Charging',
+          company: 'Ola Electric',
+          location: 'Bengaluru',
+          ctc: '₹22 - 31 LPA',
+          posted: isoDaysAgo(4),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'LinkedIn Directory',
+          url: 'https://www.linkedin.com/jobs/search/?keywords=Ola%20Electric%20Operations%20Manager&location=Bengaluru%2C%20India',
+          skills: ['Operations', 'Supply Chain', 'Lean Six Sigma', 'Vendor Management', 'Power BI', 'KPI'],
+          description: 'Scale service center turnaround times, spare parts supply chain, and regional KPI governance across Karnataka.'
+        },
+        {
+          id: 'cur-in-19',
+          platform: 'Instahyre',
+          title: 'Talent Acquisition & People Operations Lead',
+          company: 'Darwinbox',
+          location: 'Hyderabad',
+          ctc: '₹18 - 25 LPA',
+          posted: isoDaysAgo(5),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Instahyre Directory',
+          url: 'https://www.instahyre.com/search-jobs/?designation=Darwinbox%20Operations',
+          skills: ['Talent Acquisition', 'HR', 'Operations', 'Stakeholder Management', 'Data Analysis', 'OKR'],
+          description: 'Drive Pan-India tech & product hiring funnels, HR analytics, and employer branding programs in Hyderabad.'
+        },
+        {
+          id: 'cur-in-20',
+          platform: 'Naukri',
+          title: 'Senior Agile Program Manager — Enterprise SaaS',
+          company: 'PubMatic',
+          location: 'Pune',
+          ctc: '₹24 - 33 LPA',
+          posted: isoDaysAgo(5),
+          sourceType: 'PAN_INDIA',
+          sourceLabel: 'Naukri Directory',
+          url: 'https://www.naukri.com/pubmatic-program-manager-jobs-in-pune',
+          skills: ['Program Management', 'Agile', 'Scrum', 'Jira', 'SQL', 'Stakeholder Management'],
+          description: 'Lead quarterly OKR planning, cross-geo engineering release trains, and operational metrics in Pune.'
+        }
+      ];
+
+      // ==================== 3. APPLICATION STATE ====================
+      const state = {
+        activeTab: 'jobs',
+        workerUrl: DEFAULT_WORKER_URL,
+        workerConnected: false,
+        workerInfo: null,
+        selectedModel: 'auto',
+        lastUsedModel: '',
+        resumeText: SAMPLE_RESUME,
+        detectedProfile: null,
+        resumeBeforePolish: '',
+        selectedInjectKeywords: new Set(),
+        injectedKeywordsList: [],
+        liveJobs: [],
+        customJobs: [],
+        tracker: {},
+        lastDailySyncDate: '',
+        jobFilters: {
+          platform: 'ALL',
+          workMode: 'ALL',
+          salaryBand: 'ALL',
+          department: 'ALL',
+          minMatch: 0,
+          viewTab: 'all'
+        },
+        jobPage: 1,
+        mockQuestions: [
+          'Tell me about a time you turned around a underperforming operation or program with strict SLA pressure.',
+          'How do you prioritize competing requests from Product, Engineering, and Business leadership when resources are constrained?',
+          'Describe a complex root-cause analysis you led using data (SQL/Excel/BI) that delivered measurable P&L or TAT impact.',
+          'Walk me through a major vendor or cross-functional escalation you resolved without delaying your launch milestone.',
+          'If hired into this role, what would your 30-60-90 day operational roadmap look like?'
+        ],
+        mockActiveIndex: 0,
+        feedStatus: {
+          naukri: { state: 'loading', label: 'Naukri Live: Syncing...' },
+          foundit: { state: 'loading', label: 'foundit & LinkedIn: Syncing...' },
+          platforms: { state: 'loading', label: 'Instahyre & Shine: Checking...' },
+          ats: { state: 'loading', label: 'India Tech ATS: Checking...' },
+          adzuna: { state: 'idle', label: 'Adzuna India: Ready' },
+          remotive: { state: 'idle', label: 'Global Remote: Ready' }
+        }
+      };
+
+      function loadState() {
+        try {
+          const savedUrl = safeStorage.getItem(WORKER_URL_KEY);
+          if (savedUrl && savedUrl.trim() && !/workers\.dev/i.test(savedUrl)) {
+            state.workerUrl = savedUrl.trim().replace(/\/+$/, '');
+          } else if (savedUrl && /workers\.dev/i.test(savedUrl)) {
+            state.workerUrl = '';
+            safeStorage.setItem(WORKER_URL_KEY, '');
+          }
+          const raw = safeStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.selectedModel) state.selectedModel = parsed.selectedModel;
+            if (typeof parsed.resumeText === 'string' && parsed.resumeText.trim()) {
+              state.resumeText = parsed.resumeText;
+            }
+            if (Array.isArray(parsed.customJobs)) state.customJobs = parsed.customJobs;
+            if (parsed.tracker && typeof parsed.tracker === 'object') state.tracker = parsed.tracker;
+          }
+        } catch (err) {
+          console.error('loadState error:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          safeStorage.setItem(WORKER_URL_KEY, state.workerUrl);
+          safeStorage.setItem(STORAGE_KEY, JSON.stringify({
+            selectedModel: state.selectedModel,
+            resumeText: state.resumeText,
+            customJobs: state.customJobs,
+            tracker: state.tracker
+          }));
+        } catch (err) {
+          console.error('saveState error:', err);
+        }
+      }
+
+      // ==================== 4. TOAST & MODAL HELPERS ====================
+      function showToast(message, type = 'info') {
+        const container = $('toast-container');
+        if (!container) return;
+        const colors = {
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          error: 'bg-rose-600 text-white border-rose-500',
+          info: 'bg-slate-900 text-white border-slate-700'
+        };
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold animate-fade-in ' + (colors[type] || colors.info);
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 3600);
+      }
+
+      function openModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      // ==================== 5. DIRECT JOB POSTING URL RESOLVER ====================
+      const COMPANY_PORTAL_URLS = {
+        'swiggy': 'https://careers.swiggy.com',
+        'razorpay': 'https://razorpay.com/jobs/',
+        'zepto': 'https://www.zeptonow.com/careers',
+        'flipkart': 'https://www.flipkartcareers.com',
+        'phonepe': 'https://careers.phonepe.com/',
+        'cred': 'https://careers.cred.club/',
+        'zomato': 'https://www.zomato.com/careers',
+        'meesho': 'https://www.meesho.io/jobs',
+        'infosys': 'https://www.infosys.com/careers/',
+        'amazon india': 'https://www.amazon.jobs/en/locations/india',
+        'freshworks': 'https://www.freshworks.com/company/careers/',
+        'delhivery': 'https://www.delhivery.com/careers',
+        'groww': 'https://groww.in/careers',
+        'tata digital': 'https://www.tatadigital.com/careers',
+        'browserstack': 'https://www.browserstack.com/careers',
+        'chargebee': 'https://www.chargebee.com/company/careers/',
+        'hdfc bank (digital)': 'https://www.hdfcbank.com/personal/about-us/careers',
+        'ola electric': 'https://www.olaelectric.com/careers',
+        'darwinbox': 'https://darwinbox.com/careers',
+        'pubmatic': 'https://pubmatic.com/careers/'
+      };
+
+      function getDirectJobPostingUrl(job) {
+        if (!job) return 'https://www.linkedin.com/jobs/search/?location=India';
+        let rawUrl = (job.url || '').trim();
+        if (rawUrl && /^http:\/\//i.test(rawUrl)) {
+          rawUrl = rawUrl.replace(/^http:\/\//i, 'https://');
+        }
+        if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+          return rawUrl;
+        }
+        const companyKey = (job.company || '').toLowerCase().trim();
+        if (COMPANY_PORTAL_URLS[companyKey]) {
+          return COMPANY_PORTAL_URLS[companyKey];
+        }
+        for (const [k, portalUrl] of Object.entries(COMPANY_PORTAL_URLS)) {
+          if (companyKey && (companyKey.includes(k) || k.includes(companyKey))) {
+            return portalUrl;
+          }
+        }
+        const kw = encodeURIComponent(((job.title || '') + ' ' + (job.company || '')).trim());
+        const loc = encodeURIComponent((job.location || 'India').trim());
+        return 'https://www.linkedin.com/jobs/search/?keywords=' + kw + '&location=' + loc;
+      }
+
+      function launchExternalJobUrl(targetUrl, labelTitle, labelSub) {
+        const cleanUrl = (targetUrl || '').trim();
+        if (!cleanUrl || cleanUrl === '#') return;
+
+        let opened = false;
+        try {
+          const popup = window.open(cleanUrl, '_blank');
+          if (popup) {
+            try { popup.opener = null; } catch (_) {}
+            opened = true;
+          }
+        } catch (_) {
+          opened = false;
+        }
+
+        if (opened) {
+          showToast('Opening ' + (labelSub || 'official job portal') + '...', 'success');
+          return;
+        }
+
+        // If inside a sandboxed preview iframe that blocks popups, try top-level or show instant copy/open modal
+        if (window.self === window.top) {
+          window.location.assign(cleanUrl);
+          return;
+        }
+
+        setText('pr-title', labelTitle || 'Official Job Posting');
+        setText('pr-sub', labelSub || cleanUrl);
+        const inp = $('pr-url-input');
+        if (inp) inp.value = cleanUrl;
+        const anc = $('pr-direct-anchor');
+        if (anc) anc.href = cleanUrl;
+        openModal('modal-portal-redirect');
+      }
+
+      // ==================== 6. RESUME ANALYZER & 60/25/15 ATS SCORING ENGINE ====================
+      function computeAtsMatch(job) {
+        return computeAtsMatchPure(job, state.resumeText, state.detectedProfile);
+      }
+
+      // ==================== 7. AI BACKEND HEALTH & SERVER-SIDE GEMINI ====================
+      function getApiBase() {
+        return (state.workerUrl || '').trim().replace(/\/+$/, '');
+      }
+
+      function updateModelBadge(activeLabel) {
+        const badge = $('active-model-badge');
+        if (!badge) return;
+        badge.textContent = activeLabel || MODEL_LABELS[state.selectedModel] || 'Auto AI';
+      }
+
+      async function checkWorkerHealth() {
+        const dot = $('worker-status-dot');
+        const txt = $('worker-status-text');
+        const diag = $('cw-diagnostics-text');
+        const baseUrl = getApiBase();
+
+        try {
+          const res = await fetchWithTimeout(baseUrl + '/api/health', {}, 6000);
+          const data = await res.json();
+          if (res.ok && data && data.ok) {
+            state.workerConnected = true;
+            state.workerInfo = data;
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            if (txt) txt.textContent = data.geminiConfigured ? 'AI Engine Ready' : 'Backend Connected';
+            if (diag) {
+              diag.innerHTML = '<span class="text-emerald-700 font-bold">✓ Backend Active:</span> ' +
+                escHtml(baseUrl || window.location.origin) + ' • Gemini AI: <strong>' + (data.geminiConfigured ? 'Configured' : 'Unavailable (Local Fallback Active)') +
+                '</strong> • Adzuna India: <strong>' + (data.indiaJobsConfigured ? 'Configured' : 'Optional') + '</strong>';
+            }
+            return true;
+          }
+          throw new Error('HTTP ' + res.status);
+        } catch (err) {
+          state.workerConnected = false;
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          if (txt) txt.textContent = 'Backend Offline (Retry)';
+          if (diag) {
+            diag.innerHTML = '<span class="text-rose-700 font-bold">⚠ Connection Warning:</span> Could not reach ' +
+              escHtml(baseUrl || window.location.origin) + ' (' + escHtml(err.message) + ').';
+          }
+          return false;
+        }
+      }
+
+      async function callGeminiApi({ prompt, systemInstruction = '', jsonMode = false }) {
+        const baseUrl = getApiBase();
+        const res = await fetchWithTimeout(baseUrl + '/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: state.selectedModel,
+            prompt,
+            systemInstruction,
+            jsonMode
+          })
+        }, 150000);
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || ('HTTP ' + res.status));
+        }
+
+        const rawText = (typeof data.text === 'string' && data.text) ? data.text : '';
+        if (!rawText.trim() && !data.parsed) {
+          throw new Error('Empty response returned by Gemini.');
+        }
+
+        const resolvedModel = data.modelUsed || state.selectedModel;
+        state.lastUsedModel = resolvedModel;
+        updateModelBadge(MODEL_LABELS[resolvedModel] || resolvedModel);
+
+        if (jsonMode) {
+          if (data.parsed && typeof data.parsed === 'object') {
+            return { parsed: data.parsed, modelUsed: resolvedModel };
+          }
+          const stripped = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const firstBrace = stripped.indexOf('{');
+          const lastBrace = stripped.lastIndexOf('}');
+          const jsonSlice = (firstBrace !== -1 && lastBrace > firstBrace)
+            ? stripped.slice(firstBrace, lastBrace + 1)
+            : stripped;
+          return { parsed: JSON.parse(jsonSlice), modelUsed: resolvedModel };
+        }
+
+        return { text: rawText.trim(), modelUsed: resolvedModel };
+      }
+
+      async function testLiveGemini(fromHeader = false) {
+        const hdrBtn = $('btn-test-gemini-header');
+        const modBtn = $('btn-test-gemini-modal');
+        const resultBox = $('gemini-test-result-box');
+
+        if (hdrBtn) { hdrBtn.disabled = true; hdrBtn.querySelector('span').textContent = 'Testing...'; }
+        if (modBtn) { modBtn.disabled = true; modBtn.textContent = 'Testing Gemini...'; }
+
+        try {
+          const res = await callGeminiApi({
+            prompt: 'Reply with exactly: Gemini AI is live and connected.'
+          });
+          const msg = '✓ Gemini Connected (' + res.modelUsed + '): ' + res.text;
+          showToast(msg, 'success');
+          if (resultBox) {
+            resultBox.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs space-y-1';
+            resultBox.innerHTML = '<div class="font-bold">✓ Live Gemini AI Verification Passed</div><div>Model Used: <strong>' + escHtml(res.modelUsed) + '</strong> • Reply: "' + escHtml(res.text) + '"</div>';
+            resultBox.classList.remove('hidden');
+          }
+        } catch (err) {
+          const errMsg = 'Gemini Test Failed: ' + err.message;
+          showToast(errMsg, 'error');
+          if (resultBox) {
+            resultBox.className = 'p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs space-y-1';
+            resultBox.innerHTML = '<div class="font-bold">✕ Live Gemini AI Unavailable</div><div>' + escHtml(err.message) + '</div><div class="text-[11px] text-rose-700 pt-1">Local ATS matching &amp; Smart Keyword Injection remain active.</div>';
+            resultBox.classList.remove('hidden');
+          }
+        } finally {
+          if (hdrBtn) { hdrBtn.disabled = false; hdrBtn.querySelector('span').textContent = 'Test Gemini'; }
+          if (modBtn) { modBtn.disabled = false; modBtn.textContent = 'Test Live Gemini AI'; }
+          if (fromHeader) openModal('modal-worker');
+        }
+      }
+
+      // ==================== 8. ISOLATED LIVE MULTI-PLATFORM DAILY FEEDS ====================
+      function setFeedPill(sourceKey, statusState, text) {
+        state.feedStatus[sourceKey] = { state: statusState, label: text };
+        const el = $('pill-' + sourceKey);
+        if (!el) return;
+        const styles = {
+          loading: 'px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold whitespace-nowrap transition-colors cursor-pointer',
+          live: 'px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold whitespace-nowrap transition-colors cursor-pointer',
+          retry: 'px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold whitespace-nowrap transition-colors cursor-pointer',
+          idle: 'px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold whitespace-nowrap transition-colors cursor-pointer'
+        };
+        el.className = styles[statusState] || styles.idle;
+        el.textContent = text;
+      }
+
+      function upsertLiveJobs(sourceKey, incoming) {
+        state.liveJobs = state.liveJobs.filter(j => j.feedKey !== sourceKey).concat(incoming);
+      }
+
+      async function fetchFeedViaServer(sourceKey, pillPrefix, queryParams = '') {
+        setFeedPill(sourceKey, 'loading', pillPrefix + ': Syncing...');
+        try {
+          const url = getApiBase() + '/api/live-feeds/' + sourceKey + queryParams;
+          const res = await fetchWithTimeout(url, {}, sourceKey === 'platforms' ? 35000 : 14000);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          const jobs = Array.isArray(data.jobs) ? data.jobs : [];
+          upsertLiveJobs(sourceKey, jobs);
+          if ((sourceKey === 'adzuna' || sourceKey === 'platforms') && data.configured === false) {
+            setFeedPill(sourceKey, 'idle', pillPrefix + ': Add Key for Live');
+          } else {
+            setFeedPill(sourceKey, 'live', pillPrefix + ': ' + jobs.length);
+          }
+        } catch (err) {
+          console.warn(pillPrefix + ' fetch error:', err);
+          setFeedPill(sourceKey, 'retry', pillPrefix + ': Retry');
+        }
+      }
+
+      async function fetchNaukriLive(forceRefresh = false) {
+        const q = ($('filter-search') && $('filter-search').value.trim()) || 'operations program manager';
+        const loc = ($('filter-location') && $('filter-location').value) || 'All India';
+        await fetchFeedViaServer('naukri', 'Naukri Live', '?q=' + encodeURIComponent(q) + '&where=' + encodeURIComponent(loc) + (forceRefresh ? '&refresh=1' : ''));
+      }
+
+      async function fetchFounditMonster(forceRefresh = false) {
+        const q = ($('filter-search') && $('filter-search').value.trim()) || 'operations program manager';
+        const loc = ($('filter-location') && $('filter-location').value) || 'All India';
+        await fetchFeedViaServer('foundit', 'foundit & LinkedIn', '?q=' + encodeURIComponent(q) + '&where=' + encodeURIComponent(loc) + (forceRefresh ? '&refresh=1' : ''));
+      }
+
+      async function fetchPlatformRadar(forceRefresh = false) {
+        const q = ($('filter-search') && $('filter-search').value.trim()) || 'operations program manager';
+        const loc = ($('filter-location') && $('filter-location').value) || 'All India';
+        await fetchFeedViaServer('platforms', 'Instahyre & Shine', '?q=' + encodeURIComponent(q) + '&where=' + encodeURIComponent(loc) + (forceRefresh ? '&refresh=1' : ''));
+      }
+
+      async function fetchAdzunaIndia() {
+        const q = ($('filter-search') && $('filter-search').value.trim()) || 'operations project manager';
+        const loc = ($('filter-location') && $('filter-location').value) || 'All India';
+        await fetchFeedViaServer('adzuna', 'Adzuna India', '?q=' + encodeURIComponent(q) + '&where=' + encodeURIComponent(loc));
+      }
+
+      async function fetchDirectIndiaTechAts(forceRefresh = false) {
+        await fetchFeedViaServer('ats', 'India Tech ATS', forceRefresh ? '?refresh=1' : '');
+      }
+
+      async function fetchGlobalRemoteBundle() {
+        setFeedPill('remotive', 'loading', 'Global Remote: Syncing...');
+        try {
+          const [r1, r2, r3] = await Promise.allSettled([
+            fetchWithTimeout(getApiBase() + '/api/live-feeds/remotive', {}, 12000).then(r => r.json()),
+            fetchWithTimeout(getApiBase() + '/api/live-feeds/arbeitnow', {}, 12000).then(r => r.json()),
+            fetchWithTimeout(getApiBase() + '/api/live-feeds/himalayas', {}, 12000).then(r => r.json())
+          ]);
+          const merged = [
+            ...(r1.status === 'fulfilled' && Array.isArray(r1.value?.jobs) ? r1.value.jobs : []),
+            ...(r2.status === 'fulfilled' && Array.isArray(r2.value?.jobs) ? r2.value.jobs : []),
+            ...(r3.status === 'fulfilled' && Array.isArray(r3.value?.jobs) ? r3.value.jobs : [])
+          ];
+          state.liveJobs = state.liveJobs.filter(j => !['remotive', 'arbeitnow', 'himalayas'].includes(j.feedKey)).concat(merged);
+          setFeedPill('remotive', 'live', 'Global Remote: ' + merged.length);
+        } catch (err) {
+          setFeedPill('remotive', 'retry', 'Global Remote: Retry');
+        }
+      }
+
+      function refreshLiveJobsUi() {
+        try {
+          renderJobs();
+          populateJobDropdowns();
+          if (state.detectedProfile) {
+            setText('banner-profile-status', getAllJobs().length + ' Active Roles • ' + state.detectedProfile.candidateName + ' (' + state.detectedProfile.yearsExp + '+ yrs • ' + state.detectedProfile.skills.length + ' Skills Detected)');
+          }
+        } catch (renderErr) {
+          console.error('renderJobs after live fetch error:', renderErr);
+        }
+      }
+
+      async function fetchAllLiveFeeds(forceRefresh = false) {
+        const icon = $('fetch-spinner-icon');
+        if (icon) icon.classList.add('animate-spin');
+
+        const tasks = [
+          fetchNaukriLive(forceRefresh),
+          fetchFounditMonster(forceRefresh),
+          fetchPlatformRadar(forceRefresh),
+          fetchDirectIndiaTechAts(forceRefresh),
+          fetchAdzunaIndia(),
+          fetchGlobalRemoteBundle()
+        ].map(p => Promise.resolve(p).finally(() => refreshLiveJobsUi()));
+
+        await Promise.allSettled(tasks);
+
+        const today = new Date().toISOString().split('T')[0];
+        state.lastDailySyncDate = today;
+        safeStorage.setItem('cp_last_daily_sync', today);
+
+        if (icon) icon.classList.remove('animate-spin');
+        setText('last-fetched-label', 'Daily sync (' + today + '): ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }));
+        refreshLiveJobsUi();
+      }
+
+      // ==================== 9. JOB RENDERING & FILTERING ====================
+      function getAllJobs() {
+        const seen = new Set();
+        const combined = [];
+        [...state.customJobs, ...state.liveJobs, ...CURATED_INDIA_JOBS].forEach(job => {
+          if (!job || !job.id || seen.has(job.id)) return;
+          seen.add(job.id);
+          combined.push(job);
+        });
+        return combined;
+      }
+
+      function getJobById(id) {
+        return getAllJobs().find(j => j.id === id) || getAllJobs()[0] || null;
+      }
+
+      function getCompanyMonogram(name) {
+        const clean = String(name || 'CO').replace(/[^a-z0-9 ]/gi, '').trim();
+        const parts = clean.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return (clean.slice(0, 2) || 'CO').toUpperCase();
+      }
+
+      function updateExternalPortalLinks(queryText, locFilter) {
+        const container = $('direct-portals-links');
+        if (!container) return;
+        const q = (queryText || 'operations program manager').trim();
+        const loc = (!locFilter || locFilter === 'All India') ? 'India' : locFilter.trim();
+        const qSlug = q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jobs';
+        const locSlug = loc.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'india';
+
+        const portals = [
+          {
+            label: 'Naukri.com',
+            sub: q + ' in ' + loc,
+            url: 'https://www.naukri.com/' + encodeURIComponent(qSlug) + '-jobs-in-' + encodeURIComponent(locSlug)
+          },
+          {
+            label: 'foundit (Monster India)',
+            sub: 'Smart match search',
+            url: 'https://www.foundit.in/srp/results?query=' + encodeURIComponent(q) + '&locations=' + encodeURIComponent(loc)
+          },
+          {
+            label: 'LinkedIn India',
+            sub: loc,
+            url: 'https://www.linkedin.com/jobs/search/?keywords=' + encodeURIComponent(q) + '&location=' + encodeURIComponent(loc === 'India' ? 'India' : loc + ', India')
+          },
+          {
+            label: 'Instahyre',
+            sub: 'Curated tech & ops',
+            url: 'https://www.instahyre.com/search-jobs/?designation=' + encodeURIComponent(q)
+          },
+          {
+            label: 'Indeed India',
+            sub: loc,
+            url: 'https://in.indeed.com/jobs?q=' + encodeURIComponent(q) + '&l=' + encodeURIComponent(loc)
+          }
+        ];
+
+        container.innerHTML = portals.map(p => `
+          <a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer" data-action="open-official-portal" data-url="${escHtml(p.url)}" data-title="${escHtml(p.label + ' — ' + q)}" data-company="${escHtml(p.label)}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:border-[#275DF5] hover:text-[#275DF5] font-semibold text-slate-700 transition-colors">
+            <span class="truncate">${escHtml(p.label)}</span>
+            <span class="text-[11px] text-slate-400 shrink-0">↗</span>
+          </a>
+        `).join('');
+      }
+
+      function renderFacetGroup(containerId, facetKey, options, selectedValue, countsMap) {
+        const el = $(containerId);
+        if (!el) return;
+        el.innerHTML = options.map(opt => {
+          const isSelected = String(selectedValue) === String(opt.value);
+          const count = countsMap[opt.value] ?? 0;
+          return `
+            <button type="button" data-action="set-facet" data-facet="${escHtml(facetKey)}" data-value="${escHtml(opt.value)}" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-left transition-colors ${isSelected ? 'bg-blue-50 text-[#275DF5] font-bold' : 'text-slate-700 hover:bg-slate-50 font-medium'}">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <span class="w-3.5 h-3.5 rounded border inline-flex items-center justify-center shrink-0 text-[9px] ${isSelected ? 'bg-[#275DF5] border-[#275DF5] text-white' : 'border-slate-300 bg-white'}">${isSelected ? '✓' : ''}</span>
+                <span class="truncate">${escHtml(opt.label)}</span>
+              </span>
+              <span class="text-[11px] ${isSelected ? 'text-[#275DF5]' : 'text-slate-400'} tabular-nums shrink-0">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderRightProfileRail(allEnriched) {
+        const profileCard = $('right-profile-match-card');
+        const gapsCard = $('right-skill-gaps-card');
+        const profile = state.detectedProfile || analyzeResumeText(state.resumeText);
+        const strongCount = allEnriched.filter(j => j.match.totalScore >= 80).length;
+        const goodCount = allEnriched.filter(j => j.match.totalScore >= 65).length;
+        const avgScore = allEnriched.length
+          ? Math.round(allEnriched.reduce((acc, j) => acc + j.match.totalScore, 0) / allEnriched.length)
+          : 0;
+
+        if (profileCard) {
+          profileCard.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate">${escHtml(profile.candidateName)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 truncate">${escHtml(profile.domain)} · ${profile.yearsExp}+ yrs exp</div>
+              </div>
+              <span class="text-xs font-extrabold text-[#275DF5] tabular-nums shrink-0">${avgScore}% Avg</span>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Strong Matches (80%+)</span>
+                <span class="font-bold text-emerald-700 tabular-nums">${strongCount} roles</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Recommended (65%+)</span>
+                <span class="font-bold text-[#275DF5] tabular-nums">${goodCount} roles</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Detected Resume Skills</span>
+                <span class="font-bold text-slate-800 tabular-nums">${profile.skills.length}</span>
+              </div>
+            </div>
+
+            <button type="button" data-action="switch-tab" data-tab="resume" class="w-full py-2 px-3 rounded-lg border border-[#275DF5] text-[#275DF5] hover:bg-blue-50 text-xs font-bold transition-colors">
+              Update Master Resume →
+            </button>
+          `;
+        }
+
+        if (gapsCard) {
+          const gapCounts = new Map();
+          allEnriched.forEach(j => {
+            (j.match.missingSkills || []).forEach(sk => {
+              gapCounts.set(sk, (gapCounts.get(sk) || 0) + 1);
+            });
+          });
+          const topGaps = Array.from(gapCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5);
+
+          gapsCard.innerHTML = `
+            <div class="text-xs font-extrabold text-slate-900">Top Missing Keywords Across JDs</div>
+            <p class="text-[11px] text-slate-500">Click any keyword to filter jobs or inject it into your resume in Tailor Studio.</p>
+            ${topGaps.length
+              ? `<div class="space-y-1.5">${topGaps.map(([sk, cnt]) => `
+                  <button type="button" data-action="quick-query" data-query="${escHtml(sk)}" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-xs text-slate-700 hover:text-[#275DF5] font-semibold transition-colors">
+                    <span class="truncate">+ ${escHtml(sk)}</span>
+                    <span class="text-[11px] text-slate-500 tabular-nums shrink-0">${cnt} jobs</span>
+                  </button>
+                `).join('')}</div>`
+              : '<div class="text-xs font-semibold text-emerald-700">Your resume covers all core keywords across current postings.</div>'}
+          `;
+        }
+      }
+
+      function renderJobs() {
+        const grid = $('jobs-grid');
+        if (!grid) return;
+
+        const query = (($('filter-search') && $('filter-search').value) || '').trim();
+        const locFilter = ($('filter-location') && $('filter-location').value) || 'All India';
+        const srcFilter = ($('filter-source') && $('filter-source').value) || 'ALL';
+        const expBand = ($('filter-exp') && $('filter-exp').value) || 'ALL';
+        const freshness = ($('filter-freshness') && $('filter-freshness').value) || 'ALL';
+        const sortBy = ($('filter-sort') && $('filter-sort').value) || 'MATCH';
+
+        const filters = {
+          query,
+          location: locFilter,
+          source: srcFilter,
+          platform: state.jobFilters.platform,
+          expBand,
+          freshness,
+          workMode: state.jobFilters.workMode,
+          salaryBand: state.jobFilters.salaryBand,
+          department: state.jobFilters.department,
+          minMatch: state.jobFilters.minMatch,
+          viewTab: state.jobFilters.viewTab,
+          sortBy
+        };
+
+        const { allEnriched, results: jobs } = filterAndSortJobs(
+          getAllJobs(),
+          filters,
+          state.resumeText,
+          state.detectedProfile,
+          state.tracker
+        );
+
+        // Compute dynamic facet counts against all active jobs
+        const platformOptions = [
+          'LinkedIn',
+          'Naukri',
+          'foundit (Monster)',
+          'Instahyre',
+          'Shine India',
+          'Direct India Tech ATS',
+          'Adzuna India',
+          'Global Remote',
+          'Custom Added'
+        ];
+        const platformCounts = { 'ALL': allEnriched.length };
+        platformOptions.forEach(p => { platformCounts[p] = allEnriched.filter(j => j.platform === p).length; });
+
+        const matchCounts = {
+          '0': allEnriched.length,
+          '80': allEnriched.filter(j => j.match.totalScore >= 80).length,
+          '65': allEnriched.filter(j => j.match.totalScore >= 65).length,
+          '50': allEnriched.filter(j => j.match.totalScore >= 50).length
+        };
+        const workModeCounts = {
+          'ALL': allEnriched.length,
+          'Hybrid': allEnriched.filter(j => j.workMode === 'Hybrid').length,
+          'Work from Office': allEnriched.filter(j => j.workMode === 'Work from Office').length,
+          'Remote': allEnriched.filter(j => j.workMode === 'Remote').length
+        };
+        const salaryCounts = {
+          'ALL': allEnriched.length,
+          '10-20': allEnriched.filter(j => (j.ctcMaxLpa || j.ctcMinLpa) >= 10 && j.ctcMinLpa <= 20).length,
+          '20-30': allEnriched.filter(j => (j.ctcMaxLpa || j.ctcMinLpa) >= 20 && j.ctcMinLpa <= 30).length,
+          '30+': allEnriched.filter(j => (j.ctcMaxLpa || j.ctcMinLpa) >= 30).length,
+          'UNLISTED': allEnriched.filter(j => !(j.ctcMaxLpa || j.ctcMinLpa)).length
+        };
+        const deptNames = ['Operations & Supply Chain', 'Program & PMO', 'Product & Strategy', 'Analytics & BI', 'Engineering & Cloud', 'Sales, CS & HR'];
+        const deptCounts = { 'ALL': allEnriched.length };
+        deptNames.forEach(d => { deptCounts[d] = allEnriched.filter(j => j.department === d).length; });
+
+        renderFacetGroup('facet-platform-list', 'platform', [
+          { value: 'ALL', label: 'All Platforms' },
+          ...platformOptions.map(p => ({ value: p, label: p }))
+        ], state.jobFilters.platform, platformCounts);
+
+        renderFacetGroup('facet-match-list', 'minMatch', [
+          { value: '0', label: 'All Match Scores' },
+          { value: '80', label: '80%+ Strong Match' },
+          { value: '65', label: '65%+ Good Match' },
+          { value: '50', label: '50%+ Stretch Fit' }
+        ], String(state.jobFilters.minMatch), matchCounts);
+
+        renderFacetGroup('facet-workmode-list', 'workMode', [
+          { value: 'ALL', label: 'All Work Modes' },
+          { value: 'Hybrid', label: 'Hybrid' },
+          { value: 'Work from Office', label: 'Work from Office' },
+          { value: 'Remote', label: 'Remote' }
+        ], state.jobFilters.workMode, workModeCounts);
+
+        renderFacetGroup('facet-salary-list', 'salaryBand', [
+          { value: 'ALL', label: 'All Salaries' },
+          { value: '10-20', label: '₹10–20 LPA' },
+          { value: '20-30', label: '₹20–30 LPA' },
+          { value: '30+', label: '₹30+ LPA' },
+          { value: 'UNLISTED', label: 'Global / Competitive' }
+        ], state.jobFilters.salaryBand, salaryCounts);
+
+        renderFacetGroup('facet-dept-list', 'department', [
+          { value: 'ALL', label: 'All Departments' },
+          ...deptNames.map(d => ({ value: d, label: d }))
+        ], state.jobFilters.department, deptCounts);
+
+        // Update segmented view tab styling
+        document.querySelectorAll('.job-view-btn').forEach(btn => {
+          const isActive = btn.dataset.view === state.jobFilters.viewTab;
+          btn.className = isActive
+            ? 'job-view-btn px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap bg-[#275DF5] text-white transition-colors'
+            : 'job-view-btn px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors';
+        });
+
+        // Active filter counter & summary
+        const activeFilterCount = [
+          Boolean(query),
+          locFilter !== 'All India',
+          srcFilter !== 'ALL',
+          state.jobFilters.platform !== 'ALL',
+          expBand !== 'ALL',
+          freshness !== 'ALL',
+          state.jobFilters.workMode !== 'ALL',
+          state.jobFilters.salaryBand !== 'ALL',
+          state.jobFilters.department !== 'ALL',
+          Number(state.jobFilters.minMatch) > 0,
+          state.jobFilters.viewTab !== 'all'
+        ].filter(Boolean).length;
+
+        const PAGE_SIZE = 20;
+        const totalPages = Math.max(1, Math.ceil(jobs.length / PAGE_SIZE));
+        state.jobPage = Math.min(Math.max(1, Number(state.jobPage) || 1), totalPages);
+        const startIdx = (state.jobPage - 1) * PAGE_SIZE;
+        const pageJobs = jobs.slice(startIdx, startIdx + PAGE_SIZE);
+        const endIdx = startIdx + pageJobs.length;
+
+        setText('active-filters-count', activeFilterCount ? '(' + activeFilterCount + ')' : '');
+        setText('mobile-filter-count', activeFilterCount ? '(' + activeFilterCount + ')' : '');
+        setText('nav-jobs-count', String(allEnriched.length));
+        setText(
+          'jobs-count-label',
+          jobs.length === 0
+            ? 'Showing 0 matching jobs'
+            : ('Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + jobs.length + ' matching jobs' + (jobs.length !== allEnriched.length ? ' (' + allEnriched.length + ' total)' : ''))
+        );
+        setText('jobs-count-mobile', jobs.length + ' of ' + allEnriched.length + ' jobs');
+
+        const activeSummaryParts = [];
+        if (state.jobFilters.platform !== 'ALL') activeSummaryParts.push(state.jobFilters.platform);
+        if (query) activeSummaryParts.push('Query: "' + query + '"');
+        if (locFilter !== 'All India') activeSummaryParts.push(locFilter);
+        if (expBand !== 'ALL') activeSummaryParts.push(expBand + ' Yrs');
+        if (state.jobFilters.workMode !== 'ALL') activeSummaryParts.push(state.jobFilters.workMode);
+        if (state.jobFilters.salaryBand !== 'ALL') activeSummaryParts.push('CTC ' + state.jobFilters.salaryBand);
+        if (state.jobFilters.department !== 'ALL') activeSummaryParts.push(state.jobFilters.department);
+        if (Number(state.jobFilters.minMatch) > 0) activeSummaryParts.push(state.jobFilters.minMatch + '%+ ATS');
+        setText('active-filter-summary', activeSummaryParts.length ? activeSummaryParts.join(' · ') : 'All Platforms · Ranked by 60/25/15 ATS Match');
+
+        updateExternalPortalLinks(query, locFilter);
+        renderRightProfileRail(allEnriched);
+
+        const pagEl = $('jobs-pagination');
+        if (jobs.length === 0) {
+          grid.innerHTML = `
+            <div class="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-3">
+              <p class="text-sm font-bold text-slate-900">No jobs match your current filters</p>
+              <p class="text-xs text-slate-500">Try clearing one or more salary, experience, or keyword filters to expand results across all ${allEnriched.length} active roles.</p>
+              <button type="button" data-action="reset-all-filters" class="px-4 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors">
+                Reset All Filters
+              </button>
+            </div>
+          `;
+          if (pagEl) pagEl.innerHTML = '';
+          return;
+        }
+
+        if (pagEl) {
+          if (totalPages <= 1) {
+            pagEl.innerHTML = '';
+          } else {
+            const pages = [];
+            for (let p = 1; p <= totalPages; p++) {
+              if (p === 1 || p === totalPages || Math.abs(p - state.jobPage) <= 1) {
+                pages.push(p);
+              } else if (pages[pages.length - 1] !== '...') {
+                pages.push('...');
+              }
+            }
+            pagEl.innerHTML = `
+              <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span class="text-slate-500 font-medium tabular-nums">Page ${state.jobPage} of ${totalPages}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="set-job-page" data-page="${state.jobPage - 1}" ${state.jobPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">Previous</button>
+                  ${pages.map(p => p === '...'
+                    ? '<span class="px-1.5 text-slate-400">…</span>'
+                    : `<button type="button" data-action="set-job-page" data-page="${p}" class="w-8 h-8 rounded-lg font-bold tabular-nums transition-colors ${p === state.jobPage ? 'bg-[#275DF5] text-white' : 'border border-slate-200 text-slate-700 hover:bg-slate-50'}">${p}</button>`
+                  ).join('')}
+                  <button type="button" data-action="set-job-page" data-page="${state.jobPage + 1}" ${state.jobPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">Next</button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        grid.innerHTML = pageJobs.map(job => {
+          const score = job.match.totalScore;
+          const tierColor = score >= 80
+            ? 'text-emerald-700'
+            : score >= 65
+              ? 'text-[#275DF5]'
+              : 'text-amber-700';
+          const barColor = score >= 80
+            ? 'bg-emerald-600'
+            : score >= 65
+              ? 'bg-[#275DF5]'
+              : 'bg-amber-500';
+          const officialUrl = getDirectJobPostingUrl(job);
+          const isTracked = Boolean(state.tracker[job.id]);
+          const allSkills = job.skills || [];
+          const matchedCount = job.match.matchedSkills.length;
+
+          return `
+            <article class="bg-white rounded-xl border border-slate-200 hover:border-[#275DF5]/60 p-4 sm:p-5 transition-colors space-y-3">
+              <!-- Row 1: Monogram + Title/Company + Match Meter -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">
+                    ${escHtml(getCompanyMonogram(job.company))}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                      <button type="button" data-action="review-match" data-job-id="${escHtml(job.id)}" class="text-left hover:text-[#275DF5] transition-colors">
+                        ${escHtml(job.title)}
+                      </button>
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-600 mt-0.5">
+                      <span class="font-bold text-slate-800">${escHtml(job.company)}</span>
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span class="font-semibold text-[#275DF5]">${escHtml(job.platform || 'Pan-India')}</span>
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span>${escHtml(job.department)}</span>
+                      <span aria-hidden="true" class="text-slate-300">·</span>
+                      <span class="text-slate-500">${escHtml(job.sourceLabel || 'Pan-India')}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Naukri / foundit Match Gauge -->
+                <div class="text-right shrink-0 w-24">
+                  <div class="text-sm font-extrabold ${tierColor} tabular-nums">${score}% Match</div>
+                  <div class="text-[11px] font-semibold text-slate-500">${escHtml(job.match.matchTier)}</div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1">
+                    <div class="h-full ${barColor}" style="width: ${score}%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Unboxed Naukri Core Metadata (Exp · Salary · Location · Mode · Posted) -->
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700 tabular-nums">
+                <span class="font-semibold">${escHtml(job.expLabel)}</span>
+                <span aria-hidden="true" class="text-slate-300">|</span>
+                <span class="font-bold text-slate-900">${escHtml(job.ctc || 'Competitive (India)')}</span>
+                <span aria-hidden="true" class="text-slate-300">|</span>
+                <span>${escHtml(job.location)}</span>
+                <span aria-hidden="true" class="text-slate-300">|</span>
+                <span>${escHtml(job.workMode)}</span>
+                <span aria-hidden="true" class="text-slate-300">|</span>
+                <span class="text-slate-500">${escHtml(job.posted || 'Recent')}</span>
+              </div>
+
+              <!-- Row 3: 2-line Role Summary -->
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${escHtml(job.description || '')}</p>
+
+              <!-- Row 4: Key Skills & Gaps Line (No Pill Sandwiches) -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-0.5">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600 min-w-0">
+                  ${allSkills.slice(0, 6).map((sk, idx) => {
+                    const isHit = job.match.matchedSkills.includes(sk);
+                    const sep = idx > 0 ? '<span aria-hidden="true" class="text-slate-300 mr-2">·</span>' : '';
+                    return sep + `<span class="${isHit ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-medium'}">${isHit ? '✓ ' : '+ '}${escHtml(sk)}</span>`;
+                  }).join('')}
+                </div>
+                <span class="text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">${matchedCount}/${allSkills.length} skills aligned</span>
+              </div>
+
+              <!-- Row 5: Action Footer -->
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-action="review-match" data-job-id="${escHtml(job.id)}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors">
+                    Match Breakdown
+                  </button>
+                  <button type="button" data-action="open-tailor" data-job-id="${escHtml(job.id)}" class="px-3.5 py-1.5 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-colors">
+                    Tailor &amp; Apply
+                  </button>
+                  <button type="button" data-action="quick-track" data-job-id="${escHtml(job.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${isTracked ? 'text-emerald-700 bg-emerald-50 border border-emerald-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}">
+                    ${isTracked ? '✓ Saved' : 'Save'}
+                  </button>
+                </div>
+
+                <a href="${escHtml(officialUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-official-portal" data-url="${escHtml(officialUrl)}" data-title="${escHtml(job.title)}" data-company="${escHtml(job.company)}" class="px-3 py-1.5 rounded-lg text-[#275DF5] hover:bg-blue-50 text-xs font-bold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+                  <span>Apply on Site ↗</span>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ==================== 10. RESUME VAULT UI ====================
+      function renderResumeVault() {
+        const textarea = $('resume-textarea');
+        if (textarea && textarea.value !== state.resumeText) {
+          textarea.value = state.resumeText;
+        }
+        const profile = analyzeResumeText(state.resumeText);
+        state.detectedProfile = profile;
+
+        setText('resume-word-count', profile.wordCount + ' words');
+        setText('nav-resume-badge', profile.wordCount > 30 ? (profile.skills.length + ' Skills') : 'Empty');
+        setText('banner-profile-status', getAllJobs().length + ' Active Roles • ' + profile.candidateName + ' (' + profile.yearsExp + '+ yrs • ' + profile.skills.length + ' Skills Detected)');
+
+        const card = $('resume-profile-card');
+        if (card) {
+          card.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1">
+              <div class="font-bold text-slate-900">${escHtml(profile.candidateName)}</div>
+              <div class="text-[11px] text-[#275DF5] font-semibold">${escHtml(profile.domain)} · ~${profile.yearsExp}+ Years Exp</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Detected Canonical Skills (${profile.skills.length})</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${profile.skills.length
+                  ? profile.skills.map(s => `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">${escHtml(s)}</span>`).join('')
+                  : '<span class="text-slate-400">No skills detected yet.</span>'}
+              </div>
+            </div>
+          `;
+        }
+
+        const topBox = $('top-personalized-matches');
+        if (topBox) {
+          const ranked = getAllJobs()
+            .map(j => ({ job: enrichJobMetadata(j), match: computeAtsMatch(j) }))
+            .sort((a, b) => b.match.totalScore - a.match.totalScore)
+            .slice(0, 5);
+
+          topBox.innerHTML = ranked.map(({ job, match }) => `
+            <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${escHtml(job.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escHtml(job.company)} · ${escHtml(job.platform || 'Pan-India')} · ${escHtml(job.location)}</div>
+              </div>
+              <button type="button" data-action="open-tailor" data-job-id="${escHtml(job.id)}" class="px-2.5 py-1 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-[11px] font-bold shrink-0 tabular-nums">
+                ${match.totalScore}% →
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+
+      async function handleResumeFileUpload(file) {
+        if (!file) return;
+        setText('resume-file-status', 'Parsing ' + file.name + ' locally...');
+        try {
+          const nameLower = file.name.toLowerCase();
+          let extracted = '';
+
+          if (nameLower.endsWith('.pdf')) {
+            if (!window.pdfjsLib) throw new Error('PDF.js library still loading. Try again in 2 seconds.');
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const buf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+            const pages = [];
+            for (let i = 1; i <= pdf.numPages; i++) {
+              const page = await pdf.getPage(i);
+              const content = await page.getTextContent();
+              pages.push(content.items.map(it => it.str).join(' '));
+            }
+            extracted = pages.join('\n\n');
+          } else if (nameLower.endsWith('.docx')) {
+            if (!window.mammoth) throw new Error('Mammoth.js DOCX parser still loading. Try again in 2 seconds.');
+            const buf = await file.arrayBuffer();
+            const result = await window.mammoth.extractRawText({ arrayBuffer: buf });
+            extracted = result.value || '';
+          } else {
+            extracted = await file.text();
+          }
+
+          if (!extracted.trim()) throw new Error('No readable text found in file.');
+          state.resumeText = extracted.trim();
+          saveState();
+          renderResumeVault();
+          renderJobs();
+          setText('resume-file-status', '✓ Loaded "' + file.name + '" (' + state.detectedProfile.wordCount + ' words)');
+          showToast('Resume parsed & ATS scores recalculated!', 'success');
+        } catch (err) {
+          setText('resume-file-status', 'Error: ' + err.message);
+          showToast('Could not parse file: ' + err.message, 'error');
+        }
+      }
+
+      // ==================== 11. REVIEW MATCH MODAL ====================
+      async function openReviewMatchModal(jobId) {
+        const rawJob = getJobById(jobId);
+        if (!rawJob) return;
+        const job = enrichJobMetadata(rawJob);
+        const m = computeAtsMatch(job);
+        const officialUrl = getDirectJobPostingUrl(job);
+
+        setText('mm-title', job.title);
+        setText('mm-sub', job.company + ' · ' + job.location + ' · ' + job.expLabel + ' · ' + (job.ctc || 'Competitive'));
+
+        setHtml('mm-body', `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">${m.totalScore}% Overall Role Match · ${escHtml(m.matchTier)}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${escHtml(m.verdictSummary)}</div>
+            </div>
+            <div class="text-xs font-semibold text-slate-700 tabular-nums">${escHtml(job.workMode)} · ${escHtml(job.department)}</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center tabular-nums">
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="text-lg font-extrabold text-[#275DF5]">${m.skillScore}/60</div>
+              <div class="text-[11px] font-bold text-slate-600">Skills Overlap (60%)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-lg font-extrabold text-slate-800">${m.titleScore}/25</div>
+              <div class="text-[11px] font-bold text-slate-600">Title &amp; Domain (25%)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-lg font-extrabold text-emerald-700">${m.expScore}/15</div>
+              <div class="text-[11px] font-bold text-slate-600">Experience &amp; KPIs (15%)</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-bold text-slate-800">Matched Resume Keywords</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${m.matchedSkills.length
+                ? m.matchedSkills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">✓ ${escHtml(s)}</span>`).join('')
+                : '<span class="text-slate-500">None matched yet.</span>'}
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-bold text-slate-800">Missing JD Keywords to Inject</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${m.missingSkills.length
+                ? m.missingSkills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold">+ ${escHtml(s)}</span>`).join('')
+                : '<span class="text-emerald-700 font-semibold">All core JD keywords covered!</span>'}
+            </div>
+          </div>
+
+          <div id="mm-ai-review-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">Gemini Deep ATS Insight</span>
+              <span class="text-[11px] text-[#275DF5] font-semibold">Analyzing...</span>
+            </div>
+          </div>
+        `);
+
+        setHtml('mm-footer', `
+          <a href="${escHtml(officialUrl)}" target="_blank" rel="noopener noreferrer" data-action="open-official-portal" data-url="${escHtml(officialUrl)}" data-title="${escHtml(job.title)}" data-company="${escHtml(job.company)}" class="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold">
+            Apply on Site ↗
+          </a>
+          <button type="button" data-action="open-smart-inject" data-job-id="${escHtml(job.id)}" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">
+            Smart-Inject Missing Keywords →
+          </button>
+          <button type="button" data-action="open-tailor" data-job-id="${escHtml(job.id)}" class="px-4 py-2 rounded-lg bg-[#275DF5] hover:bg-[#1D4ED8] text-white text-xs font-bold">
+            Tailor Resume &amp; Cover Letter →
+          </button>
+        `);
+
+        openModal('modal-match');
+
+        try {
+          const ai = await callGeminiApi({
+            prompt: 'Provide 3 concise, high-impact ATS bullet improvements (max 70 words total) to tailor this resume for "' + job.title + '" at "' + job.company + '". Missing keywords: ' + (m.missingSkills.join(', ') || 'None') + '. Resume excerpt: ' + state.resumeText.slice(0, 1200)
+          });
+          setHtml('mm-ai-review-box', `
+            <div class="font-bold text-slate-900 mb-1">✓ Gemini ATS Recommendation (${escHtml(ai.modelUsed)})</div>
+            <div class="whitespace-pre-line leading-relaxed text-slate-700">${escHtml(ensurePlainText(ai.text))}</div>
+          `);
+        } catch (err) {
+          setHtml('mm-ai-review-box', `
+            <div class="font-bold text-slate-800 mb-1">Local ATS Recommendation</div>
+            <div class="text-slate-600">Highlight quantified metrics (SLA %, ₹ savings, TAT reduction) alongside: <strong>${escHtml(m.missingSkills.join(', ') || 'key domain keywords')}</strong>.</div>
+          `);
+        }
+      }
+
+      // ==================== 12. TAILOR & APPLY STUDIO + SMART AI INJECTION ====================
+      function syncTailorOfficialLink() {
+        const sel = $('tailor-job-select');
+        const link = $('tailor-official-link');
+        if (!sel || !link) return;
+        const job = getJobById(sel.value);
+        const u = getDirectJobPostingUrl(job);
+        link.href = u;
+        link.dataset.action = 'open-official-portal';
+        link.dataset.url = u;
+        link.dataset.title = job ? job.title : 'Official Job Page';
+        link.dataset.company = job ? job.company : '';
+      }
+
+      function buildLocalTailoredDocs(job) {
+        return buildLocalTailoredDocsPure(job, state.resumeText, state.detectedProfile);
+      }
+
+      function refreshSmartInjectionPanel(resetSelection = false) {
+        const sel = $('tailor-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        if (!job) return;
+
+        const baseMatch = computeAtsMatchPure(job, state.resumeText, state.detectedProfile);
+        const tailoredText = ($('tailored-resume-box') && $('tailored-resume-box').value) || state.resumeText;
+        const tailoredMatch = computeAtsMatchPure(job, tailoredText, analyzeResumeText(tailoredText));
+
+        setText('inject-before-score', baseMatch.totalScore + '%');
+        setText('inject-after-score', tailoredMatch.totalScore + '%');
+
+        const lift = tailoredMatch.totalScore - baseMatch.totalScore;
+        const liftBadge = $('inject-lift-badge');
+        if (liftBadge) {
+          if (lift > 0) {
+            liftBadge.textContent = '+' + lift + '% Lift';
+            liftBadge.classList.remove('hidden');
+          } else {
+            liftBadge.classList.add('hidden');
+          }
+        }
+
+        if (resetSelection) {
+          state.selectedInjectKeywords = new Set(baseMatch.missingSkills);
+          state.injectedKeywordsList = [];
+          const logEl = $('smart-inject-log');
+          if (logEl) logEl.classList.add('hidden');
+        }
+
+        const chipsContainer = $('smart-inject-chips');
+        if (!chipsContainer) return;
+
+        if (baseMatch.missingSkills.length === 0 && tailoredMatch.missingSkills.length === 0) {
+          chipsContainer.innerHTML = '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">✓ All core JD keywords are already covered in your resume!</span>';
+          return;
+        }
+
+        const allRelevant = Array.from(new Set([...baseMatch.missingSkills, ...state.injectedKeywordsList]));
+        chipsContainer.innerHTML = '<span class="font-bold text-slate-600 mr-1">Target JD Keywords:</span>' + allRelevant.map(kw => {
+          const alreadyInTailored = !tailoredMatch.missingSkills.some(m => m.toLowerCase() === kw.toLowerCase());
+          const isSelected = state.selectedInjectKeywords.has(kw);
+          if (alreadyInTailored) {
+            return `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">✓ Injected: ${escHtml(kw)}</span>`;
+          }
+          return `<button type="button" data-action="toggle-inject-kw" data-kw="${escHtml(kw)}" class="px-2.5 py-1 rounded-lg border font-semibold transition cursor-pointer ${isSelected ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">${isSelected ? '✓ ' : '+ '}${escHtml(kw)}</button>`;
+        }).join('');
+      }
+
+      async function runSmartKeywordInjection(mode = 'keywords-only') {
+        const sel = $('tailor-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        if (!job) return;
+
+        const baseMatch = computeAtsMatchPure(job, state.resumeText, state.detectedProfile);
+        const selected = Array.from(state.selectedInjectKeywords);
+        const targetKeywords = selected.length ? selected : baseMatch.missingSkills;
+
+        const btn = mode === 'full' ? $('btn-generate-tailored') : $('btn-smart-inject');
+        const lbl = mode === 'full' ? $('btn-tailor-label') : null;
+        if (btn) btn.disabled = true;
+        if (lbl) lbl.textContent = 'Tailoring & Injecting...';
+        if (mode !== 'full' && btn) btn.querySelector('span').textContent = 'Injecting...';
+
+        const currentResumeDraft = ($('tailored-resume-box') && $('tailored-resume-box').value.trim()) || state.resumeText;
+        const logEl = $('smart-inject-log');
+
+        try {
+          const res = await fetchWithTimeout(getApiBase() + '/api/smart-inject', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: state.selectedModel,
+              mode,
+              job,
+              resumeText: mode === 'full' ? state.resumeText : currentResumeDraft,
+              targetKeywords
+            })
+          }, 150000);
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+
+          const cleanResumeText = ensurePlainText(data.tailoredResume || '');
+          const cleanCoverText = ensurePlainText(data.coverLetter || '');
+          if (!cleanResumeText) throw new Error('Incomplete tailored resume returned');
+
+          $('tailored-resume-box').value = cleanResumeText;
+          if (cleanCoverText && (mode === 'full' || !$('tailored-cover-box').value.trim())) {
+            $('tailored-cover-box').value = cleanCoverText;
+          }
+
+          const injectedList = Array.isArray(data.injectedKeywords) ? data.injectedKeywords : targetKeywords;
+          state.injectedKeywordsList = Array.from(new Set([...state.injectedKeywordsList, ...injectedList]));
+          if (data.modelUsed) updateModelBadge(MODEL_LABELS[data.modelUsed] || data.modelUsed);
+
+          refreshSmartInjectionPanel(false);
+          if (logEl) {
+            const upgrades = Array.isArray(data.bulletUpgrades) ? data.bulletUpgrades : [];
+            logEl.classList.remove('hidden');
+            logEl.innerHTML = `
+              <div class="font-bold text-emerald-900">✓ Smart AI Injection Applied (${escHtml(data.modelUsed || 'Gemini AI')})</div>
+              <div>${escHtml(data.injectionSummary || 'Naturally aligned JD keywords into competencies and experience bullets.')}</div>
+              ${upgrades.length ? `<ul class="list-disc pl-4 space-y-0.5 text-emerald-900">${upgrades.map(u => `<li>${escHtml(u)}</li>`).join('')}</ul>` : ''}
+            `;
+          }
+          showToast('Smart AI Injection complete (' + (data.modelUsed || 'Gemini') + ')!', 'success');
+        } catch (err) {
+          const baseText = mode === 'full' ? state.resumeText : currentResumeDraft;
+          const fb = buildLocalTailoredDocsPure(job, baseText, state.detectedProfile);
+          const localInjected = smartInjectKeywordsLocally(baseText, targetKeywords, job);
+
+          $('tailored-resume-box').value = mode === 'full' ? fb.tailoredResume : localInjected.updatedResume;
+          if (mode === 'full' || !$('tailored-cover-box').value.trim()) {
+            $('tailored-cover-box').value = fb.coverLetter;
+          }
+
+          const appliedList = mode === 'full' ? fb.injectedKeywords : localInjected.injectedKeywords;
+          state.injectedKeywordsList = Array.from(new Set([...state.injectedKeywordsList, ...appliedList]));
+          refreshSmartInjectionPanel(false);
+
+          if (logEl) {
+            logEl.classList.remove('hidden');
+            logEl.innerHTML = `
+              <div class="font-bold text-slate-900">✓ Smart ATS Keyword Injection Applied (Local Engine)</div>
+              <div>Injected <strong>${escHtml(appliedList.join(', ') || 'target keywords')}</strong> into Core Competencies &amp; alignment bullets (${escHtml(err.message)}).</div>
+            `;
+          }
+          showToast('Applied Smart ATS Keyword Injection!', 'info');
+        } finally {
+          if (btn) btn.disabled = false;
+          if (lbl) lbl.textContent = 'Tailor & Smart-Inject with Gemini AI';
+          if (mode !== 'full' && btn) btn.querySelector('span').textContent = 'Smart-Inject Keywords';
+        }
+      }
+
+      async function generateTailoredDocs() {
+        await runSmartKeywordInjection('full');
+      }
+
+      async function polishResumeWithAi() {
+        const current = ($('resume-textarea') && $('resume-textarea').value.trim()) || state.resumeText;
+        if (!current) {
+          showToast('Paste or upload a resume first.', 'error');
+          return;
+        }
+        const btn = $('btn-polish-resume');
+        const revertBtn = $('btn-revert-polish');
+        const fbBox = $('resume-polish-feedback');
+        if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Polishing with AI...'; }
+
+        state.resumeBeforePolish = current;
+        try {
+          const res = await fetchWithTimeout(getApiBase() + '/api/polish-resume', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ resumeText: current, model: state.selectedModel })
+          }, 150000);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          const polished = ensurePlainText(data.polishedResume || '');
+          if (!polished) throw new Error('Empty polished resume returned');
+
+          state.resumeText = polished;
+          saveState();
+          renderResumeVault();
+          renderJobs();
+          if (revertBtn) revertBtn.classList.remove('hidden');
+          if (fbBox) {
+            const imps = Array.isArray(data.improvements) ? data.improvements : [];
+            fbBox.classList.remove('hidden');
+            fbBox.innerHTML = `
+              <div class="font-bold text-violet-900">✓ Smart AI Polish Applied (${escHtml(data.modelUsed || 'Gemini')})</div>
+              ${imps.length ? `<ul class="list-disc pl-4 text-violet-900 space-y-0.5">${imps.map(i => `<li>${escHtml(i)}</li>`).join('')}</ul>` : ''}
+            `;
+          }
+          showToast('Resume polished & ATS scores recalculated!', 'success');
+        } catch (err) {
+          showToast('AI Polish unavailable: ' + err.message, 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Smart AI Polish & Metric Injection'; }
+        }
+      }
+
+      function downloadDocFile(docType) {
+        const sel = $('tailor-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        const companySlug = (job ? job.company : 'Target').replace(/[^a-z0-9]+/gi, '_');
+        const text = docType === 'cover'
+          ? ($('tailored-cover-box').value || '')
+          : ($('tailored-resume-box').value || '');
+        if (!text.trim()) {
+          showToast('Document is empty.', 'error');
+          return;
+        }
+        const htmlDoc = '<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;white-space:pre-wrap;">' + escHtml(text) + '</body></html>';
+        const blob = new Blob([htmlDoc], { type: 'application/msword' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = companySlug + '_' + (docType === 'cover' ? 'Cover_Letter' : 'ATS_Resume') + '.doc';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Downloaded .doc file!', 'success');
+      }
+
+      function printDocAsPdf(docType) {
+        const text = docType === 'cover'
+          ? ($('tailored-cover-box').value || '')
+          : ($('tailored-resume-box').value || '');
+        if (!text.trim()) {
+          showToast('Document is empty.', 'error');
+          return;
+        }
+        const win = window.open('', '_blank');
+        if (!win) {
+          showToast('Allow popups to print or save as PDF.', 'error');
+          return;
+        }
+        win.document.write('<html><head><title>CareerPulse Document</title><style>body{font-family:Inter,Arial,sans-serif;padding:36px;line-height:1.55;font-size:12px;white-space:pre-wrap;color:#0f172a;}</style></head><body>' + escHtml(text) + '</body></html>');
+        win.document.close();
+        win.focus();
+        win.print();
+      }
+
+      function sendCoverViaMailto() {
+        const sel = $('tailor-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        const body = $('tailored-cover-box').value || '';
+        const subject = encodeURIComponent('Application for ' + (job ? job.title : 'Role') + ' — ' + (state.detectedProfile ? state.detectedProfile.candidateName : 'Candidate'));
+        window.location.href = 'mailto:?subject=' + subject + '&body=' + encodeURIComponent(body.slice(0, 1800));
+      }
+
+      // ==================== 13. APPLICATION TRACKER & KPIs ====================
+      function updateTrackerKpis() {
+        const items = Object.values(state.tracker);
+        const total = items.length;
+        const applied = items.filter(i => ['Applied', 'Interviewing', 'Offer'].includes(i.stage)).length;
+        const interviewing = items.filter(i => i.stage === 'Interviewing').length;
+        const offers = items.filter(i => i.stage === 'Offer').length;
+        const avgMatch = total > 0
+          ? Math.round(items.reduce((acc, it) => acc + (Number(it.matchScore) || 75), 0) / total)
+          : 0;
+
+        setText('kpi-total', String(total));
+        setText('kpi-applied', String(applied));
+        setText('kpi-interviewing', String(interviewing));
+        setText('kpi-offers', String(offers));
+        setText('kpi-avg-match', avgMatch + '%');
+        setText('nav-tracker-count', String(total));
+      }
+
+      function quickTrackJob(jobId) {
+        const job = getJobById(jobId);
+        if (!job) return;
+        const m = computeAtsMatch(job);
+        if (!state.tracker[job.id]) {
+          state.tracker[job.id] = {
+            jobId: job.id,
+            title: job.title,
+            company: job.company,
+            location: job.location,
+            ctc: job.ctc || 'Competitive',
+            matchScore: m.totalScore,
+            officialUrl: getDirectJobPostingUrl(job),
+            stage: 'Saved',
+            appliedDate: new Date().toISOString().split('T')[0],
+            notes: ''
+          };
+          saveState();
+          renderJobs();
+          updateTrackerKpis();
+          renderTrackerList();
+          showToast('Saved "' + job.company + '" to Tracker!', 'success');
+        } else {
+          switchTab('tracker');
+        }
+      }
+
+      function markAppliedAndSaveDocs() {
+        const sel = $('tailor-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        if (!job) return;
+        const m = computeAtsMatch(job);
+        const tailoredResume = $('tailored-resume-box').value || '';
+        const tailoredCover = $('tailored-cover-box').value || '';
+        const existing = state.tracker[job.id] || {};
+
+        state.tracker[job.id] = {
+          ...existing,
+          jobId: job.id,
+          title: job.title,
+          company: job.company,
+          location: job.location,
+          ctc: existing.ctc || job.ctc || 'Competitive',
+          matchScore: m.totalScore,
+          officialUrl: getDirectJobPostingUrl(job),
+          stage: 'Applied',
+          appliedDate: new Date().toISOString().split('T')[0],
+          tailoredResume,
+          tailoredCover,
+          notes: existing.notes || ''
+        };
+        saveState();
+        renderJobs();
+        updateTrackerKpis();
+        renderTrackerList();
+        showToast('Marked Applied & attached tailored docs for ' + job.company + '!', 'success');
+      }
+
+      function renderTrackerList() {
+        updateTrackerKpis();
+        const container = $('tracker-list-container');
+        if (!container) return;
+        const items = Object.values(state.tracker);
+
+        if (items.length === 0) {
+          container.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-8 text-center space-y-2"><p class="text-sm font-bold text-slate-800">No applications tracked yet</p><p class="text-xs text-slate-500">Click <strong>Save</strong> on any job card or <strong>Mark Applied &amp; Save ✓</strong> in Tailor &amp; Apply.</p></div>';
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          const hasDocs = Boolean(item.tailoredResume || item.tailoredCover);
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">${escHtml(item.title)}</h3>
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-[#275DF5] border border-blue-200 text-[11px] font-bold tabular-nums">${item.matchScore || 75}% ATS</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5">${escHtml(item.company)} · ${escHtml(item.location)} · <strong class="text-emerald-700">${escHtml(item.ctc || 'Competitive')}</strong> · Updated ${escHtml(item.appliedDate || '')}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <select data-action="change-tracker-stage" data-job-id="${escHtml(item.jobId)}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold bg-slate-50">
+                    ${TRACKER_STAGES.map(st => `<option value="${st}" ${item.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                  ${hasDocs ? `<button type="button" data-action="view-attached-docs" data-job-id="${escHtml(item.jobId)}" class="px-3 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold">View Attached Docs</button>` : ''}
+                  <a href="${escHtml(item.officialUrl || 'https://www.linkedin.com/jobs/search/?location=India')}" target="_blank" rel="noopener noreferrer" data-action="open-official-portal" data-url="${escHtml(item.officialUrl || 'https://www.linkedin.com/jobs/search/?location=India')}" data-title="${escHtml(item.title)}" data-company="${escHtml(item.company)}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Apply on Site ↗</a>
+                  <button type="button" data-action="delete-tracked" data-job-id="${escHtml(item.jobId)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-slate-500 text-xs font-bold" title="Remove">✕</button>
+                </div>
+              </div>
+
+              <div>
+                <input type="text" data-action="edit-tracker-notes" data-job-id="${escHtml(item.jobId)}" value="${escHtml(item.notes || '')}" placeholder="Add recruiter name, interview date, or compensation notes..." class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#275DF5]" />
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== 14. AI MOCK INTERVIEW COACH ====================
+      function renderMockCoachRoom() {
+        const sel = $('mock-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        setText('mock-room-title', job ? (job.company + ' — ' + job.title) : 'Mock Interview Room');
+        setText('mock-q-counter', 'Question ' + (state.mockActiveIndex + 1) + ' of ' + state.mockQuestions.length);
+        setText('mock-question-text', state.mockQuestions[state.mockActiveIndex] || state.mockQuestions[0]);
+
+        const list = $('mock-question-list');
+        if (list) {
+          list.innerHTML = state.mockQuestions.map((q, idx) => `
+            <button type="button" data-action="select-mock-q" data-q-idx="${idx}" class="w-full text-left p-2.5 rounded-lg border transition ${idx === state.mockActiveIndex ? 'bg-blue-50 border-[#275DF5] text-slate-900 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">
+              <span class="font-bold text-[#275DF5] mr-1">Q${idx + 1}.</span> ${escHtml(q)}
+            </button>
+          `).join('');
+        }
+      }
+
+      async function generateMockQuestions() {
+        const sel = $('mock-job-select');
+        const roundSel = $('mock-round-select');
+        const job = getJobById(sel ? sel.value : '');
+        const round = roundSel ? roundSel.value : 'Hiring Manager & Leadership';
+        const btn = $('btn-gen-mock-5');
+
+        if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Generating 5 Questions...'; }
+
+        try {
+          const res = await callGeminiApi({
+            jsonMode: true,
+            prompt: 'Generate 5 realistic, tailored interview questions for "' + (job ? job.title : 'Operations Manager') + '" at "' + (job ? job.company : 'Top Indian Tech Firm') + '" focusing on "' + round + '". Return strictly valid JSON: {"questions": ["q1", "q2", "q3", "q4", "q5"]}.'
+          });
+          if (Array.isArray(res.parsed?.questions) && res.parsed.questions.length >= 3) {
+            state.mockQuestions = res.parsed.questions.slice(0, 5).map(q => ensurePlainText(q)).filter(Boolean);
+            state.mockActiveIndex = 0;
+            renderMockCoachRoom();
+            showToast('Generated 5 tailored questions (' + res.modelUsed + ')!', 'success');
+          } else {
+            throw new Error('Invalid questions format');
+          }
+        } catch (err) {
+          state.mockQuestions = [
+            'How have you scaled ' + ((job?.skills || ['operations'])[0]) + ' while maintaining strict SLA targets?',
+            'Describe a high-stakes project at ' + (job ? job.company : 'your organization') + ' scale where cross-functional alignment was difficult.',
+            'Share an example where SQL or data analytics uncovered an unexpected operational bottleneck.',
+            'Tell me about a time you balanced P&L cost reduction against customer experience.',
+            'What metrics and OKRs would you establish in your first 60 days as ' + (job ? job.title : 'Lead') + '?'
+          ];
+          state.mockActiveIndex = 0;
+          renderMockCoachRoom();
+          showToast('Loaded role-specific STAR question bank.', 'info');
+        } finally {
+          if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Generate 5 Tailored Questions'; }
+        }
+      }
+
+      async function evaluateMockAnswer() {
+        const answer = ($('mock-answer-input') && $('mock-answer-input').value.trim()) || '';
+        if (answer.length < 20) {
+          showToast('Please write a fuller STAR answer before evaluating.', 'error');
+          return;
+        }
+        const sel = $('mock-job-select');
+        const job = getJobById(sel ? sel.value : '');
+        const question = state.mockQuestions[state.mockActiveIndex] || '';
+        const btn = $('btn-eval-mock');
+        const box = $('mock-feedback-box');
+
+        if (btn) { btn.disabled = true; btn.textContent = 'Evaluating STAR Answer...'; }
+
+        try {
+          const res = await callGeminiApi({
+            jsonMode: true,
+            prompt: 'Evaluate this candidate STAR interview response for "' + (job ? job.title : 'Role') + '" at "' + (job ? job.company : 'Company') + '". Question: "' + question + '". Answer: "' + answer + '". Return strictly valid JSON: {"score": 8, "strengths": "...", "improvements": "...", "sampleStar": "..."}.'
+          });
+          const p = res.parsed || {};
+          if (box) {
+            box.classList.remove('hidden');
+            box.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-emerald-900 text-sm">STAR Scorecard: ${escHtml(ensurePlainText(p.score || 8))} / 10</span>
+                <span class="text-[11px] font-bold text-emerald-700">Evaluated by ${escHtml(res.modelUsed)}</span>
+              </div>
+              <div><strong class="text-slate-900">Key Strengths:</strong> <span class="text-slate-700">${escHtml(ensurePlainText(p.strengths || 'Clear context and ownership.'))}</span></div>
+              <div><strong class="text-slate-900">Areas to Improve:</strong> <span class="text-slate-700">${escHtml(ensurePlainText(p.improvements || 'Add more specific baseline vs. post-action metrics.'))}</span></div>
+              <div class="p-3 rounded-xl bg-white border border-emerald-200"><strong class="text-indigo-900 block mb-1">Sample High-Scoring STAR Response:</strong><span class="text-slate-700 whitespace-pre-line">${escHtml(ensurePlainText(p.sampleStar || ''))}</span></div>
+            `;
+          }
+          showToast('STAR evaluation complete!', 'success');
+        } catch (err) {
+          if (box) {
+            box.classList.remove('hidden');
+            box.innerHTML = `
+              <div class="font-extrabold text-slate-900 text-sm">STAR Rubric Check (Offline Mode)</div>
+              <div class="text-slate-700">Ensure your answer explicitly states: <strong>1) Situation &amp; Baseline Metric</strong>, <strong>2) Your Specific Action</strong>, and <strong>3) Quantified Result (%, ₹, or SLA lift)</strong>.</div>
+            `;
+          }
+          showToast('Displayed local STAR rubric (' + err.message + ')', 'info');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Evaluate STAR Answer with Gemini AI'; }
+        }
+      }
+
+      // ==================== 15. TAB NAVIGATION & DROPDOWN SYNC ====================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.className = isActive
+            ? 'nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-[#275DF5] text-[#275DF5] text-[10px] sm:text-xs font-bold whitespace-nowrap transition-colors'
+            : 'nav-tab flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-1.5 py-2 sm:py-2.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-colors';
+        });
+
+        if (tabName === 'resume') renderResumeVault();
+        if (tabName === 'tailor') refreshSmartInjectionPanel(false);
+        if (tabName === 'tracker') renderTrackerList();
+        if (tabName === 'mock') renderMockCoachRoom();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function populateJobDropdowns() {
+        const jobs = getAllJobs();
+        const optionsHtml = jobs.map(j =>
+          `<option value="${escHtml(j.id)}">${escHtml(j.company)} — ${escHtml(j.title)} (${escHtml(j.location)})</option>`
+        ).join('');
+
+        ['tailor-job-select', 'mock-job-select'].forEach(id => {
+          const el = $(id);
+          if (!el) return;
+          const prev = el.value;
+          el.innerHTML = optionsHtml;
+          if (prev && jobs.some(j => j.id === prev)) el.value = prev;
+        });
+        syncTailorOfficialLink();
+        refreshSmartInjectionPanel(false);
+      }
+
+      // ==================== 16. SMART PARSE & CUSTOM JOB SAVE ====================
+      async function smartParseJd() {
+        const raw = ($('aj-raw-jd') && $('aj-raw-jd').value.trim()) || '';
+        if (!raw) {
+          showToast('Paste a job description first.', 'error');
+          return;
+        }
+        const btn = $('btn-smart-parse-jd');
+        if (btn) { btn.disabled = true; btn.textContent = 'Parsing...'; }
+
+        try {
+          const res = await callGeminiApi({
+            jsonMode: true,
+            prompt: 'Extract job metadata from this JD as strictly valid JSON: {"title": "", "company": "", "location": "", "ctc": "", "skills": ["skill1", "skill2"]}. JD:\n' + raw.slice(0, 3500)
+          });
+          const p = res.parsed || {};
+          if (p.title) $('aj-title').value = ensurePlainText(p.title);
+          if (p.company) $('aj-company').value = ensurePlainText(p.company);
+          if (p.location) $('aj-location').value = ensurePlainText(p.location);
+          if (p.ctc) $('aj-ctc').value = ensurePlainText(p.ctc);
+          if (Array.isArray(p.skills) && p.skills.length) {
+            $('aj-skills').value = p.skills.map(s => ensurePlainText(s)).filter(Boolean).join(', ');
+          }
+          showToast('Parsed JD with ' + res.modelUsed + '!', 'success');
+        } catch (err) {
+          const skills = extractSkillsFromText(raw);
+          $('aj-skills').value = skills.join(', ');
+          showToast('Extracted skills locally (' + err.message + ')', 'info');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Smart Auto-Parse JD'; }
+        }
+      }
+
+      async function importJobFromUrl() {
+        const url = ($('aj-url') && $('aj-url').value.trim()) || '';
+        if (!url) {
+          showToast('Paste a job URL first.', 'error');
+          return;
+        }
+        const btn = $('btn-import-job-url');
+        if (btn) { btn.disabled = true; btn.textContent = 'Fetching...'; }
+        try {
+          const res = await fetchWithTimeout(getApiBase() + '/api/import-job-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+          }, 10000);
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.job) {
+            showToast(data.message || 'Could not read URL automatically — paste JD text below.', 'info');
+            return;
+          }
+          const j = data.job;
+          if (j.title && $('aj-title')) $('aj-title').value = j.title;
+          if (j.company && $('aj-company')) $('aj-company').value = j.company;
+          if (j.location && $('aj-location')) $('aj-location').value = j.location;
+          if (j.ctc && $('aj-ctc')) $('aj-ctc').value = j.ctc;
+          if (j.description && $('aj-raw-jd')) $('aj-raw-jd').value = j.description;
+          if (Array.isArray(j.skills) && j.skills.length && $('aj-skills')) $('aj-skills').value = j.skills.join(', ');
+          if (j.platform && $('aj-platform')) {
+            const opts = Array.from($('aj-platform').options).map(o => o.value);
+            $('aj-platform').value = opts.includes(j.platform) ? j.platform : 'Custom Added';
+          }
+          showToast('Fetched job details from ' + (j.platform || 'URL') + '!', 'success');
+        } catch (err) {
+          showToast('Could not fetch URL automatically — paste JD text below.', 'info');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Auto-Fetch URL'; }
+        }
+      }
+
+      function saveCustomJob() {
+        const title = ($('aj-title').value || '').trim();
+        const company = ($('aj-company').value || '').trim();
+        if (!title || !company) {
+          showToast('Role Title and Company are required.', 'error');
+          return;
+        }
+        const skills = ($('aj-skills').value || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+        const chosenPlatform = ($('aj-platform') && $('aj-platform').value) || 'Custom Added';
+
+        const newJob = {
+          id: 'custom_' + Date.now(),
+          platform: chosenPlatform,
+          title,
+          company,
+          location: ($('aj-location').value || 'India').trim(),
+          ctc: ($('aj-ctc').value || 'Competitive (India)').trim(),
+          posted: new Date().toISOString().split('T')[0],
+          sourceType: 'CUSTOM',
+          sourceLabel: chosenPlatform + ' (Imported)',
+          url: ($('aj-url').value || '').trim(),
+          skills: skills.length ? skills : extractSkillsFromText($('aj-raw-jd').value || title),
+          description: ($('aj-raw-jd').value || ('Imported role for ' + title + ' at ' + company)).trim()
+        };
+
+        state.customJobs.unshift(newJob);
+        saveState();
+        populateJobDropdowns();
+        renderJobs();
+        if (state.detectedProfile) {
+          setText('banner-profile-status', getAllJobs().length + ' Active Roles • ' + state.detectedProfile.candidateName + ' (' + state.detectedProfile.yearsExp + '+ yrs • ' + state.detectedProfile.skills.length + ' Skills Detected)');
+        }
+        closeModal('modal-add-job');
+        showToast('Added "' + title + '" to Job Search!', 'success');
+      }
+
+      // ==================== 17. EVENT DELEGATION & BOOT SEQUENCE ====================
+      document.addEventListener('click', function (e) {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+
+        if (action === 'open-official-portal') {
+          e.preventDefault();
+          launchExternalJobUrl(
+            actionEl.dataset.url || actionEl.getAttribute('href'),
+            actionEl.dataset.title || 'Official Job Posting',
+            actionEl.dataset.company || ''
+          );
+          return;
+        } else if (action === 'copy-portal-url') {
+          const inp = $('pr-url-input');
+          if (inp) {
+            inp.select();
+            document.execCommand('copy');
+            showToast('Copied official job URL to clipboard!', 'success');
+          }
+          return;
+        } else if (action === 'modal-open-official') {
+          const url = actionEl.getAttribute('href') || ($('pr-url-input') && $('pr-url-input').value);
+          if (url && url !== '#') {
+            let popup = null;
+            try {
+              popup = window.open(url, '_blank');
+              if (popup) {
+                try { popup.opener = null; } catch (_) {}
+              }
+            } catch (_) {}
+            if (!popup && window.self !== window.top) {
+              e.preventDefault();
+              const inp = $('pr-url-input');
+              if (inp) {
+                inp.select();
+                document.execCommand('copy');
+              }
+              showToast('Preview sandbox blocks external tabs—URL copied! Paste in a new browser tab.', 'info');
+            }
+          }
+          return;
+        }
+
+        if (action === 'switch-tab') {
+          switchTab(actionEl.dataset.tab);
+        } else if (action === 'run-search') {
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'quick-query') {
+          const inp = $('filter-search');
+          if (inp) inp.value = actionEl.dataset.query || '';
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'quick-location') {
+          const locSel = $('filter-location');
+          if (locSel) locSel.value = actionEl.dataset.location || 'All India';
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'set-job-view') {
+          state.jobFilters.viewTab = actionEl.dataset.view || 'all';
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'set-job-page') {
+          const p = parseInt(actionEl.dataset.page, 10);
+          if (!Number.isNaN(p) && p >= 1) {
+            state.jobPage = p;
+            renderJobs();
+            $('jobs-count-label')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else if (action === 'set-facet') {
+          const fk = actionEl.dataset.facet;
+          const fv = actionEl.dataset.value;
+          if (fk === 'minMatch') state.jobFilters.minMatch = Number(fv) || 0;
+          else if (fk && fk in state.jobFilters) state.jobFilters[fk] = fv;
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'reset-all-filters') {
+          if ($('filter-search')) $('filter-search').value = '';
+          if ($('filter-location')) $('filter-location').value = 'All India';
+          if ($('filter-exp')) $('filter-exp').value = 'ALL';
+          if ($('filter-source')) $('filter-source').value = 'ALL';
+          if ($('filter-freshness')) $('filter-freshness').value = 'ALL';
+          if ($('filter-sort')) $('filter-sort').value = 'MATCH';
+          state.jobFilters = { platform: 'ALL', workMode: 'ALL', salaryBand: 'ALL', department: 'ALL', minMatch: 0, viewTab: 'all' };
+          state.jobPage = 1;
+          renderJobs();
+        } else if (action === 'toggle-mobile-filters') {
+          const sb = $('filters-sidebar');
+          if (sb) sb.classList.toggle('hidden');
+        } else if (action === 'open-worker-modal') {
+          const inp = $('cw-url-input');
+          if (inp) inp.value = state.workerUrl;
+          openModal('modal-worker');
+        } else if (action === 'open-add-job') {
+          openModal('modal-add-job');
+        } else if (action === 'open-add-tracked') {
+          openModal('modal-add-tracked');
+        } else if (action === 'close-modal') {
+          closeModal(actionEl.dataset.modal);
+        } else if (action === 'test-live-gemini') {
+          testLiveGemini(actionEl.id === 'btn-test-gemini-header');
+        } else if (action === 'test-reconnect-worker') {
+          const inp = $('cw-url-input');
+          state.workerUrl = inp ? inp.value.trim().replace(/\/+$/, '') : '';
+          saveState();
+          checkWorkerHealth().then(ok => {
+            showToast(ok ? 'Backend URL saved & connected!' : 'Saved URL, but health check failed.', ok ? 'success' : 'error');
+          });
+        } else if (action === 'reset-worker-default') {
+          state.workerUrl = DEFAULT_WORKER_URL;
+          const inp = $('cw-url-input');
+          if (inp) inp.value = DEFAULT_WORKER_URL;
+          saveState();
+          checkWorkerHealth();
+          showToast('Switched to built-in AI Studio server backend.', 'info');
+        } else if (action === 'fetch-live') {
+          fetchAllLiveFeeds(true);
+        } else if (action === 'fetch-source') {
+          const src = actionEl.dataset.source;
+          const map = {
+            naukri: () => fetchNaukriLive(true),
+            foundit: () => fetchFounditMonster(true),
+            platforms: () => fetchPlatformRadar(true),
+            ats: () => fetchDirectIndiaTechAts(true),
+            adzuna: () => fetchAdzunaIndia(),
+            remotive: () => fetchGlobalRemoteBundle()
+          };
+          if (map[src]) {
+            map[src]().then(() => {
+              renderJobs();
+              populateJobDropdowns();
+            });
+          }
+        } else if (action === 'import-job-url') {
+          importJobFromUrl();
+        } else if (action === 'review-match') {
+          openReviewMatchModal(actionEl.dataset.jobId);
+        } else if (action === 'open-tailor' || action === 'open-smart-inject') {
+          closeModal('modal-match');
+          const jid = actionEl.dataset.jobId;
+          switchTab('tailor');
+          const sel = $('tailor-job-select');
+          if (sel && jid) sel.value = jid;
+          syncTailorOfficialLink();
+          const job = getJobById(jid);
+          if (job) {
+            const fb = buildLocalTailoredDocs(job);
+            $('tailored-resume-box').value = state.resumeText;
+            $('tailored-cover-box').value = fb.coverLetter;
+            refreshSmartInjectionPanel(true);
+            if (action === 'open-smart-inject') {
+              runSmartKeywordInjection('keywords-only');
+            }
+          }
+        } else if (action === 'toggle-inject-kw') {
+          const kw = actionEl.dataset.kw;
+          if (kw) {
+            if (state.selectedInjectKeywords.has(kw)) state.selectedInjectKeywords.delete(kw);
+            else state.selectedInjectKeywords.add(kw);
+            refreshSmartInjectionPanel(false);
+          }
+        } else if (action === 'smart-inject-keywords') {
+          runSmartKeywordInjection('keywords-only');
+        } else if (action === 'polish-resume-ai') {
+          polishResumeWithAi();
+        } else if (action === 'revert-polish-resume') {
+          if (state.resumeBeforePolish) {
+            state.resumeText = state.resumeBeforePolish;
+            state.resumeBeforePolish = '';
+            saveState();
+            renderResumeVault();
+            renderJobs();
+            $('btn-revert-polish')?.classList.add('hidden');
+            $('resume-polish-feedback')?.classList.add('hidden');
+            showToast('Reverted to previous resume text.', 'info');
+          }
+        } else if (action === 'quick-track') {
+          quickTrackJob(actionEl.dataset.jobId);
+        } else if (action === 'load-sample-resume') {
+          state.resumeText = SAMPLE_RESUME;
+          saveState();
+          renderResumeVault();
+          renderJobs();
+          showToast('Loaded sample Indian Ops/PM resume.', 'success');
+        } else if (action === 'clear-resume') {
+          state.resumeText = '';
+          saveState();
+          renderResumeVault();
+          renderJobs();
+          showToast('Cleared Master Resume.', 'info');
+        } else if (action === 'save-rank-resume') {
+          state.resumeText = ($('resume-textarea').value || '').trim();
+          saveState();
+          renderResumeVault();
+          renderJobs();
+          showToast('Resume saved & all ATS match scores updated!', 'success');
+        } else if (action === 'generate-tailored') {
+          generateTailoredDocs();
+        } else if (action === 'mark-applied-docs') {
+          markAppliedAndSaveDocs();
+        } else if (action === 'copy-doc-box') {
+          const box = $(actionEl.dataset.target);
+          if (box) {
+            box.select();
+            document.execCommand('copy');
+            showToast('Copied text to clipboard!', 'success');
+          }
+        } else if (action === 'download-doc-file') {
+          downloadDocFile(actionEl.dataset.docType);
+        } else if (action === 'print-doc-pdf') {
+          printDocAsPdf(actionEl.dataset.docType);
+        } else if (action === 'send-cover-mailto') {
+          sendCoverViaMailto();
+        } else if (action === 'smart-parse-jd') {
+          smartParseJd();
+        } else if (action === 'save-custom-job') {
+          saveCustomJob();
+        } else if (action === 'save-new-tracked') {
+          const title = ($('at-title').value || '').trim();
+          const company = ($('at-company').value || '').trim();
+          if (!title || !company) {
+            showToast('Role Title and Company are required.', 'error');
+            return;
+          }
+          const id = 'tr_' + Date.now();
+          state.tracker[id] = {
+            jobId: id,
+            title,
+            company,
+            location: ($('at-location').value || 'Bengaluru').trim(),
+            ctc: ($('at-ctc').value || 'Competitive').trim(),
+            matchScore: 82,
+            officialUrl: getDirectJobPostingUrl({ title, company, location: $('at-location').value }),
+            stage: $('at-stage').value || 'Applied',
+            appliedDate: new Date().toISOString().split('T')[0],
+            notes: ''
+          };
+          saveState();
+          renderTrackerList();
+          closeModal('modal-add-tracked');
+          showToast('Added "' + company + '" to Tracker!', 'success');
+        } else if (action === 'delete-tracked') {
+          delete state.tracker[actionEl.dataset.jobId];
+          saveState();
+          renderTrackerList();
+          renderJobs();
+          showToast('Removed from tracker.', 'info');
+        } else if (action === 'view-attached-docs') {
+          const item = state.tracker[actionEl.dataset.jobId];
+          if (!item) return;
+          setText('vd-title', item.title + ' — ' + item.company);
+          setText('vd-sub', 'Stage: ' + item.stage + ' • Applied: ' + (item.appliedDate || ''));
+          setHtml('vd-body', `
+            <div class="space-y-1.5">
+              <div class="font-bold text-indigo-800">Attached Tailored ATS Resume</div>
+              <pre class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-[11px] whitespace-pre-wrap max-h-60 overflow-y-auto">${escHtml(item.tailoredResume || 'Not attached.')}</pre>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-bold text-violet-800">Attached Cover Letter</div>
+              <pre class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-[11px] whitespace-pre-wrap max-h-60 overflow-y-auto">${escHtml(item.tailoredCover || 'Not attached.')}</pre>
+            </div>
+          `);
+          openModal('modal-view-docs');
+        } else if (action === 'generate-mock-questions') {
+          generateMockQuestions();
+        } else if (action === 'select-mock-q') {
+          state.mockActiveIndex = parseInt(actionEl.dataset.qIdx, 10) || 0;
+          renderMockCoachRoom();
+        } else if (action === 'next-mock-question') {
+          state.mockActiveIndex = (state.mockActiveIndex + 1) % state.mockQuestions.length;
+          renderMockCoachRoom();
+        } else if (action === 'evaluate-mock-answer') {
+          evaluateMockAnswer();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        const target = e.target;
+        if (!target) return;
+
+        if (target.id === 'gemini-model-select') {
+          state.selectedModel = target.value;
+          saveState();
+          updateModelBadge(MODEL_LABELS[state.selectedModel] || state.selectedModel);
+          showToast('Selected Gemini model: ' + (MODEL_LABELS[state.selectedModel] || state.selectedModel), 'info');
+        } else if (['filter-location', 'filter-source', 'filter-sort', 'filter-exp', 'filter-freshness'].includes(target.id)) {
+          state.jobPage = 1;
+          renderJobs();
+        } else if (target.id === 'tailor-job-select') {
+          syncTailorOfficialLink();
+          const job = getJobById(target.value);
+          if (job) {
+            const fb = buildLocalTailoredDocs(job);
+            $('tailored-resume-box').value = state.resumeText;
+            $('tailored-cover-box').value = fb.coverLetter;
+            refreshSmartInjectionPanel(true);
+          }
+        } else if (target.id === 'mock-job-select') {
+          renderMockCoachRoom();
+        } else if (target.id === 'resume-file-input' && target.files && target.files[0]) {
+          handleResumeFileUpload(target.files[0]);
+        } else if (target.dataset.action === 'change-tracker-stage') {
+          const jid = target.dataset.jobId;
+          if (state.tracker[jid]) {
+            state.tracker[jid].stage = target.value;
+            saveState();
+            updateTrackerKpis();
+            showToast('Updated stage to ' + target.value, 'success');
+          }
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const target = e.target;
+        if (!target) return;
+        if (target.id === 'filter-search') {
+          state.jobPage = 1;
+          renderJobs();
+        } else if (target.id === 'resume-textarea') {
+          state.resumeText = target.value;
+          const words = target.value.trim() ? target.value.trim().split(/\s+/).length : 0;
+          setText('resume-word-count', words + ' words');
+        } else if (target.id === 'tailored-resume-box') {
+          refreshSmartInjectionPanel(false);
+        } else if (target.dataset.action === 'edit-tracker-notes') {
+          const jid = target.dataset.jobId;
+          if (state.tracker[jid]) {
+            state.tracker[jid].notes = target.value;
+            saveState();
+          }
+        }
+      });
+
+      // Boot sequence wrapped in isolated try/catch blocks
+      function bootApp() {
+        try {
+          loadState();
+        } catch (e) { console.error('Boot loadState:', e); }
+
+        try {
+          const modelSel = $('gemini-model-select');
+          if (modelSel) modelSel.value = AUTO_FREE_MODELS.includes(state.selectedModel) || state.selectedModel === 'auto' ? state.selectedModel : 'auto';
+          state.selectedModel = modelSel ? modelSel.value : 'auto';
+          updateModelBadge(MODEL_LABELS[state.selectedModel] || 'Auto AI');
+
+          const dismissBtn = $('btn-dismiss-error');
+          if (dismissBtn) {
+            dismissBtn.addEventListener('click', () => $('global-error-banner').classList.add('hidden'));
+          }
+
+          const dropzone = $('resume-dropzone');
+          if (dropzone) {
+            dropzone.addEventListener('click', () => $('resume-file-input')?.click());
+            dropzone.addEventListener('dragover', (ev) => { ev.preventDefault(); dropzone.classList.add('border-indigo-500'); });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-indigo-500'));
+            dropzone.addEventListener('drop', (ev) => {
+              ev.preventDefault();
+              dropzone.classList.remove('border-indigo-500');
+              if (ev.dataTransfer?.files?.[0]) handleResumeFileUpload(ev.dataTransfer.files[0]);
+            });
+          }
+        } catch (e) { console.error('Boot UI wiring:', e); }
+
+        try { renderResumeVault(); } catch (e) { console.error('Boot renderResumeVault:', e); }
+        try { renderJobs(); } catch (e) { console.error('Boot renderJobs:', e); }
+        try { populateJobDropdowns(); } catch (e) { console.error('Boot populateJobDropdowns:', e); }
+        try {
+          const firstJob = getAllJobs()[0];
+          if (firstJob) {
+            const fb = buildLocalTailoredDocs(firstJob);
+            $('tailored-resume-box').value = state.resumeText;
+            $('tailored-cover-box').value = fb.coverLetter;
+            refreshSmartInjectionPanel(true);
+          }
+        } catch (e) { console.error('Boot tailor defaults:', e); }
+        try { renderTrackerList(); } catch (e) { console.error('Boot renderTrackerList:', e); }
+        try { renderMockCoachRoom(); } catch (e) { console.error('Boot renderMockCoachRoom:', e); }
+
+        // Background non-blocking backend health check & live job feeds
+        checkWorkerHealth().catch(e => console.error('Backend health:', e));
+        fetchAllLiveFeeds().catch(e => console.error('Live feeds:', e));
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp);
+      } else {
+        bootApp();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "CareerPulse India",
+  "description": "Pan-India Job Search, 60/25/15 ATS Match, Smart AI Resume Injection & Mock Interview Hub",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
